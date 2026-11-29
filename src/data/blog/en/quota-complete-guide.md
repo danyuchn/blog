@@ -9,14 +9,14 @@ tags:
   - claude-code
   - subscription
   - ai-workflow
-description: 'Paying for AI subscriptions only to hit rate limits on deadline, then watching unused quota expire at the weekly reset? Here are 23 hands-on articles and 6 videos ordered into five stages: pick the right plan, plug hidden token drains, and split work across models so your compute goes where it counts.'
+description: 'Paying for AI subscriptions only to hit rate limits on deadline, then watching unused quota expire at the weekly reset? Here are 23 hands-on articles and 8 videos ordered into five stages: pick the right plan, plug hidden token drains, and split work across models so your compute goes where it counts.'
 ---
 
 It is 9 a.m. and you are rushing to finish a course handout and a project proposal. After just a few rounds of edits with your AI, a cold notice pops up: "Usage limit reached. Please try again in a few hours." You wait out the cooldown, only to reach the end of the week watching more than half your quota about to reset to zero. Panicking at the waste, you feed it a few long articles and ask for rough drafts—and wake up the next morning to tens of thousands of words of plausible-sounding fluff, creating unpaid overtime for yourself.
 
 When your quota never seems enough—or when you look at your monthly bill wondering if you overpaid—the problem usually isn't that you ask too many questions. It's that you haven't learned the underlying rules of subscription plans: which actions silently bill your entire chat history a dozen times in the background, which settings draw power like an appliance left plugged in on standby, and which routine chores should never go to your most expensive model.
 
-Over the past year, I subscribed to Claude, ChatGPT, and Gemini simultaneously, juggling seven quota pools with different rules—and I've lived through a single session burning 90% of my allowance in half an hour. I reread the 23 hands-on quota articles and 6 videos I produced during this time and ordered them into five stages, strictly following a "start from zero, never test you on a concept before it's introduced" progression. Jump straight to the stage where you're currently stuck:
+Over the past year, I subscribed to Claude, ChatGPT, and Gemini simultaneously, juggling seven quota pools with different rules—and I've lived through a single session burning 90% of my allowance in half an hour. I reread the 23 hands-on quota articles and 8 videos I produced during this time and ordered them into five stages, strictly following a "start from zero, never test you on a concept before it's introduced" progression. Jump straight to the stage where you're currently stuck:
 
 1. **Unsure which provider to pick, debating between a $20 and $100 plan, or confused about how 5-hour rolling windows and weekly caps work**: Start with Article 1 in **Stage 1 (Understand the Bill and Buy the Right Plan)**.
 2. **Watching your quota drop sharply after just a few messages, or returning from a meeting to find your whole session recalculated**: Jump into **Stage 2 (Stop Daily Bleeding and Keep Your Cache Warm)**.
