@@ -86,13 +86,15 @@ description: '付了 AI 訂閱費，趕工時動不動就跳出額度上限，�
 
 ## 影片版
 
-習慣用看的人，這 6 支影片剛好對應上面的幾個關鍵動作：從避開三個吃額度地雷、救回爆滿的上下文、幫設定檔減肥省下 36% 空間，到讓 Claude 當大腦指揮 Gemini 與平價的 Luna Max 幫你跑腿做雜活。
+習慣用看的人，這 8 支影片剛好對應上面第一關到第四關的核心實作：先建立無狀態上下文與模型分級的底層觀念、避開三個讓額度 20 分鐘見底的地雷，接著用 5 種按需載入與 Subagent 大掃除幫設定檔省下 36% 開場空間，最後把長文件、多模態與沒有 API 的網頁苦力分別外包給便宜的 Haiku 分身、Gemini API 與 Codex Luna Max。
 
-- [Claude 用一下額度就爆了？你可能踩了這三個雷｜EP.18](https://youtu.be/rQmTWRu8fJ8)
-- [Claude 上下文總是爆滿、回答變蠢？5 個按需載入一次救回來](https://youtu.be/J1WjxzzSzv8)
-- [規則越加，Claude 反而越不聽話？派一隊 AI 重整設定省下 36% 上下文](https://youtu.be/OFAPR52Zwd4)
-- [哪個 AI 最強？我全都要 — 讓 Claude 當大腦，指揮 Gemini 與 Codex 一起工作](https://youtu.be/LlxyWJU2uDQ)
-- [沒有 API 的雜活，才是 AI 最該幫你做的事｜Luna Max 實戰｜EP.34](https://youtu.be/8Sxw1Mdcl8Q)
-- [你不需要在Claude跟GPT之間選邊站，你可以全都要](https://youtu.be/CwxlCXy0j1Q)
+- [為什麼 Claude Code 有時很聰明、有時又很蠢？五個底層概念讓你秒懂](https://youtu.be/srS_8Y8hxd0)：搞懂語言模型「每次對話都整包重讀」的無狀態機制、`/clear` 與 `/compact` 的時機，以及 Opus、Sonnet、Haiku 三級模型的額度分工（對應第一、二關）。
+- [Claude 用一下額度就爆了？你可能踩了這三個雷｜EP.18](https://youtu.be/rQmTWRu8fJ8)：拆解預設誤開最貴模型、撞上台灣晚間尖峰縮減視窗，以及閒置過久、中途換模型或貼圖打斷快取的三大耗額度元凶與止血習慣（對應第二關）。
+- [Claude 上下文總是爆滿、回答變蠢？5 個按需載入一次救回來](https://youtu.be/J1WjxzzSzv8)：示範路徑限定規則、事件 Hooks、工具描述載入、`MEMORY.md` 索引與 `@` 指定引用，讓設定與文檔只在需要時才進場扣額度（對應第三關）。
+- [規則越加，Claude 反而越不聽話？派一隊 AI 重整設定省下 36% 上下文](https://youtu.be/OFAPR52Zwd4)：31 分鐘實機示範派一隊獨立 Subagent 搭配語義向量去重，清掉五層 Harness 的重複與衝突，讓每次新對話開頭直接省下約 4,000 token（對應第三關）。
+- [Claude Code 使用技巧：讓 AI 再幫你指揮 AI —— Sub Agent 跟 Agent Team 差在哪？](https://youtu.be/GPuDxpiicLU)：看懂怎麼用獨立上下文的平行 Subagent 避免塞爆主對話空間，並在主線開高階 Opus 時派便宜的 Haiku 分身去讀 200 頁長檔回傳摘要（對應第四關）。
+- [Claude Code 怎麼使用 Gemini？Google Gemini API Key 申請教學](https://youtu.be/7q2jUth57X8)：因為 Claude API 處理大量長文本太貴，手把手帶你在 Google AI Studio 申請平價的 Gemini（Flash / Flash-Lite）金鑰並安全接進 Claude Code 分擔粗活（對應第四關）。
+- [哪個 AI 最強？我全都要 — 讓 Claude 當大腦，指揮 Gemini 與 Codex 一起工作](https://youtu.be/LlxyWJU2uDQ)：示範不切視窗的跨廠牌實戰：讓 Claude 當大腦中樞，自動把語音轉錄與 200 頁 PDF 摘要派給 Gemini agent、把第二意見審查與 IG 圖卡生成交給 Codex Plugin（對應第四關）。
+- [沒有 API 的雜活，才是 AI 最該幫你做的事｜Luna Max 實戰｜EP.34](https://youtu.be/8Sxw1Mdcl8Q)：示範用 Codex 的平價模型 Luna Max 接管真實瀏覽器與 Computer Use，在背景代跑跨網站查資料、社群監控與下載帳單等長時間重複苦力（對應第四關）。
 
 先從上面挑一個你這週最常撞牆的場景，點進第一篇讀完，明天打開 AI 時先改掉一個最花額度的小動作就好。
