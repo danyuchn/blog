@@ -1,6 +1,7 @@
 ---
 author: Dustin Yuchen Teng
 pubDatetime: 2026-11-28T04:00:00Z
+modDatetime: 2026-12-01T04:00:00Z
 title: "The Complete Guide to Setting Up Your AI Workspace: A Reading Order from Basics to Cleanup"
 slug: en/harness-complete-guide
 featured: false
@@ -14,7 +15,7 @@ description: 'My posts and videos on setting up AI for daily work, put in one re
 
 After a few months of working with AI, most people hit the same string of problems. It drifts the longer you talk, it repeats the same mistakes, the rules keep growing, and when a new model arrives you cannot tell which ones to remove. I put the posts and videos I have written on this into one route, so you can read in order instead of digging through the archive.
 
-How to read: if this is your first time, start at the top. If you already have your own rules, jump to Stage 2 or 3. If your setup feels heavy, Stage 3 alone is enough. Every post stands on its own, so you do not need to read them in sequence.
+How to read: if this is your first time, start at the top. If you already have your own rules, jump to Stage 2 or 4. If the AI's writing sounds like a machine, Stage 3 is the place to start. If your setup feels heavy, Stage 4 alone is enough. Every post stands on its own, so you do not need to read them in sequence.
 
 ## Stage 1: Start here, why AI work drifts out of control
 
@@ -50,7 +51,16 @@ This stage is about layering rules, skills, and automatic checks so every sessio
 - [Opus Commands, Sonnet Implements, Fable Advises: How I Split the Work Across Three Models](/blog/posts/en/opus-sonnet-fable-division-of-labor): Run three models as a team: who plans, who builds, and who advises.
 - [I'm Stuck at Stage 2.5 of AI Adoption](/blog/posts/en/ai-adoption-stage-2-5-automation): From watching over its shoulder to checking results after waking up: how overnight runs and a morning list cut daily collaboration time.
 
-## Stage 3: Clean up and slim down
+## Stage 3: Make AI speak plainly
+
+Even with your rules and checks in place, AI can still slow you down with how it talks. It drifts off topic, slips into jargon, writes stiff drafts, or hedges every answer with disclaimers. These four posts cover everyday chat habits, plain-language standards, better writing briefs, and using overly defensive models as behind-the-scenes reviewers.
+
+- [7 Practical Tips for Talking to Claude 5: Less Drift, Less Chatter, Less Slacking, Less Nagging](/blog/posts/en/claude-5-conversation-tips): Seven habits to keep chats focused, including answering every point in one pass with voice input, open-source skills, and a hook that checks for proof.
+- [Two Skills for Making AI Speak Plain Language: ASD-STE100 for Grammar, ISO 24495 for Structure](/blog/posts/en/plain-language-skills-asd-and-iso): Split plain language into grammar (ASD-STE100) and structure (ISO 24495), start with a one-line rule, and install the two open-source skills only if the model drifts in longer chats.
+- [Why AI Writing Always Sounds Like a Machine: The Fix That Got It Right on the First Pass](/blog/posts/en/ai-writing-sounds-like-a-machine): Why heavy constraints make drafts sound defensive, four briefing changes that got three voiceover scripts approved on the first pass, and how to build personal writing rules from your chat history.
+- [The Inaugural Codex Defensive Writing Contest](/blog/posts/en/codex-defensive-writing-contest): Why overly defensive models frustrate you in direct chat, and how to move them behind the scenes so another AI calls them for adversarial reviews and edge-case testing.
+
+## Stage 4: Clean up and slim down
 
 After a few months, or after a new model arrives, rules pile up, memory bloats, and alerts multiply. This stage is about cutting back, and measuring that the cut did not hurt.
 

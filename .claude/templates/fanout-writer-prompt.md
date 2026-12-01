@@ -14,7 +14,7 @@
 
 ## Prompt A：素材 → 新文章（`ext-run --kind write`）
 
-Dustin 2026-11-12 定案：新文一律由寫作模型（`ext-run --kind write`，Argon，額度滿自動退 Flash）從素材寫整篇，取代 Sonnet 寫手；W47 兩篇照這份 brief 寫，Dustin 一次核准。舊版「最小銜接、逐字保留、自首清單」的寫法會寫出拼接感與防禦語氣，已廢除。骨架來源：`~/.claude/skills/subagent-dispatch/references/write-brief.md`。**順序照該檔的部落格那條：這份 brief 要寫手一次寫成大膽、白話、非技術版（吸引人、敢下判斷、結構自由重寫，非工程師看得懂），主對話只做基礎核實，不另跑 polish。**
+Dustin 2026-11-12 定案：新文一律由寫作模型（`ext-run --kind write`，模型由 ext-run 決定，失敗自動退備援）從素材寫整篇，取代 Sonnet 寫手；W47 兩篇照這份 brief 寫，Dustin 一次核准。舊版「最小銜接、逐字保留、自首清單」的寫法會寫出拼接感與防禦語氣，已廢除。骨架來源：`~/.claude/skills/subagent-dispatch/references/write-brief.md`。**順序照該檔的部落格那條：這份 brief 要寫手一次寫成大膽、白話、非技術版（吸引人、敢下判斷、結構自由重寫，非工程師看得懂），主對話只做基礎核實，不另跑 polish。**
 
 **備料**：一篇一個 scratchpad 資料夾，`src/` 只放事實來源（貼文原文含日期、對話摘錄、前後版本稿、作者原話），給全文不給摘要；內部規格檔、方法論庫、代號表不要放。**派工**：在該資料夾下跑 `ext-run --kind write --name <名> --dir <資料夾> --timeout 1800 --marker WRITE_DONE "$(cat brief.txt)"`，背景執行。
 

@@ -1,5 +1,4 @@
 ---
-import { START_HERE, startPath } from "@/data/start-here";
 import { t } from "@/i18n/ui";
 import type { Lang } from "@/utils/i18n";
 import { withBase } from "@/utils/withBase";
@@ -8,9 +7,7 @@ type Props = { lang: Lang };
 
 const { lang } = Astro.props;
 
-const attention = START_HERE.find(entry => entry.key === "attention");
-
-/** Zh homepage only. The attention card stays on its start-here path. */
+/** Zh homepage only; the English homepage leads with the guide shelf instead. */
 const zhCards = [
   {
     title: "別再忍受 AI 滿嘴官腔與廢話",
@@ -37,27 +34,12 @@ const zhCards = [
     desc: "拿掉美化的宣傳，直接攤開接案與企業培訓的真實復盤，看團隊怎麼跨過第一道檻。",
     href: `${withBase("/my-work")}#sig-13`,
   },
-  ...(attention
-    ? [
-        {
-          title: attention.title_zh,
-          desc: attention.desc_zh,
-          href: withBase(startPath(attention.key, "zh")),
-        },
-      ]
-    : []),
 ];
 
-const cards =
-  lang === "zh"
-    ? zhCards
-    : START_HERE.map(entry => ({
-        title: entry.title_en,
-        desc: entry.desc_en,
-        href: withBase(startPath(entry.key, "en")),
-      }));
+const cards = lang === "zh" ? zhCards : [];
 ---
 
+{cards.length > 0 && (
 <section id="start-here" class="border-b border-border pt-8 pb-8">
   <p class="mb-6 text-sm font-semibold tracking-widest text-accent uppercase">
     {t("home.start", lang)}
@@ -82,3 +64,4 @@ const cards =
     }
   </ul>
 </section>
+)}
