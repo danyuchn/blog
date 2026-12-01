@@ -1,16 +1,13 @@
 ---
 import type { GetStaticPaths } from "astro";
-import StartList from "@/components/StartList.astro";
-import { START_HERE } from "@/data/start-here";
+import { START_REDIRECTS, guidePostPath } from "@/data/guides";
+import { withBase } from "@/utils/withBase";
 
+// Start-here pages were retired in favour of the guides; keep old links alive.
 export const getStaticPaths = (() => {
-  return START_HERE.map(entry => ({
-    params: { key: entry.key },
-    props: { entry },
-  }));
+  return Object.keys(START_REDIRECTS).map(key => ({ params: { key } }));
 }) satisfies GetStaticPaths;
 
-const { entry } = Astro.props;
+const target = START_REDIRECTS[Astro.params.key as string];
+return Astro.redirect(withBase(guidePostPath(target, "zh")), 301);
 ---
-
-<StartList lang="zh" entry={entry} />

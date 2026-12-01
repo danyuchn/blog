@@ -16,6 +16,7 @@ import {
   tagsPath,
 } from "@/utils/siteLang";
 import { withBase } from "@/utils/withBase";
+import { guidesPath } from "@/data/guides";
 
 const { pathname } = Astro.url;
 const lang = langFromPathname(pathname);
@@ -35,6 +36,10 @@ const postsActive =
   rest.startsWith("/posts/") ||
   rest === "/en/posts" ||
   rest.startsWith("/en/posts/");
+const guidesActive =
+  rest === "/guides" ||
+  rest === "/en/guides" ||
+  /^\/posts\/(zh|en)\/[a-z0-9-]+-complete-guide$/.test(rest);
 const tagsActive =
   rest === "/tags" ||
   rest.startsWith("/tags/") ||
@@ -103,6 +108,14 @@ const tagsActive =
             class:list={{ "active-nav": postsActive }}
           >
             Posts
+          </a>
+        </li>
+        <li class="col-span-2">
+          <a
+            href={withBase(guidesPath(lang))}
+            class:list={{ "active-nav": guidesActive }}
+          >
+            {lang === "zh" ? "指南" : "Guides"}
           </a>
         </li>
         {

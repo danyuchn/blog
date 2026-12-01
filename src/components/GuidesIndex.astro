@@ -1,0 +1,37 @@
+---
+import Footer from "@/components/Footer.astro";
+import GuideShelf from "@/components/GuideShelf.astro";
+import Header from "@/components/Header.astro";
+import Layout from "@/layouts/Layout.astro";
+import Main from "@/layouts/Main.astro";
+import { SITE } from "@/config";
+import { guidesPath } from "@/data/guides";
+import type { Lang } from "@/utils/i18n";
+import { hreflangAlternates } from "@/utils/siteLang";
+import { withBase } from "@/utils/withBase";
+
+type Props = { lang: Lang };
+
+const { lang } = Astro.props;
+const other: Lang = lang === "zh" ? "en" : "zh";
+const title = lang === "zh" ? "指南" : "Guides";
+const desc =
+  lang === "zh"
+    ? "把同一個主題的文章照「讀這篇前要先懂什麼」排成閱讀路線，從你卡住的地方切入。"
+    : "Posts on one topic arranged as a reading route, ordered by what you need to know first. Start where you're stuck.";
+---
+
+<Layout
+  title={`${title} | ${SITE.title}`}
+  description={desc}
+  language={lang}
+  siteLang={lang}
+  langAlt={withBase(guidesPath(other))}
+  alternates={hreflangAlternates(guidesPath("zh"), guidesPath("en"))}
+>
+  <Header />
+  <Main pageTitle={title} pageDesc={desc}>
+    <GuideShelf lang={lang} showKicker={false} class="pt-0" />
+  </Main>
+  <Footer />
+</Layout>

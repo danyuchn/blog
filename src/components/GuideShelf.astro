@@ -1,0 +1,86 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import { GUIDES, guidePostPath, guidesPath } from "@/data/guides";
+import { getListedPosts } from "@/utils/getSortedPosts";
+import { filterByLang, type Lang } from "@/utils/i18n";
+import { withBase } from "@/utils/withBase";
+
+type Props = {
+  lang: Lang;
+  /** Show the kicker row with a link to the guides index. */
+  showKicker?: boolean;
+  class?: string;
+};
+
+const { lang, showKicker = true, class: className } = Astro.props;
+
+const posts = filterByLang(getListedPosts(await getCollection("blog")), lang);
+const bySlug = new Map(
+  posts.map(post => [post.id.split("/").pop() ?? post.id, post])
+);
+
+/** Count distinct posts a guide links to, so the card stays in sync with the page. */
+function countLinkedPosts(post: CollectionEntry<"blog">): number {
+  const own = post.id.split("/").pop();
+  const re = new RegExp(`/posts/${lang}/([a-z0-9-]+)`, "g");
+  const slugs = new Set<string>();
+  for (const m of (post.body ?? "").matchAll(re)) {
+    if (m[1] !== own) slugs.add(m[1]);
+  }
+  return slugs.size;
+}
+
+const cards = GUIDES.flatMap(guide => {
+  const post = bySlug.get(guide.slug);
+  if (!post) return [];
+  const count = countLinkedPosts(post);
+  return [
+    {
+      label: lang === "zh" ? guide.label_zh : guide.label_en,
+      desc: post.data.description,
+      count: lang === "zh" ? `${count} 篇` : `${count} posts`,
+      href: withBase(guidePostPath(guide.slug, lang)),
+    },
+  ];
+});
+---
+
+{
+  cards.length > 0 && (
+    <section id="guides" class:list={["pt-8 pb-8", className]}>
+      {showKicker && (
+        <div class="mb-6 flex items-baseline justify-between gap-4">
+          <p class="text-sm font-semibold tracking-widest text-accent uppercase">
+            {lang === "zh" ? "指南：照順序讀" : "Guides: read in order"}
+          </p>
+          <a
+            href={withBase(guidesPath(lang))}
+            class="text-sm text-foreground/50 transition-colors hover:text-accent"
+          >
+            {lang === "zh" ? "全部指南 →" : "All guides →"}
+          </a>
+        </div>
+      )}
+      <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {cards.map(card => (
+          <li>
+            <a
+              href={card.href}
+              class="flex h-full flex-col border border-border p-4 text-foreground no-underline transition-colors duration-150 hover:bg-accent-surface"
+            >
+              <span class="block font-display text-lg leading-snug font-bold">
+                {card.label}
+              </span>
+              <span class="mt-2 block text-sm leading-relaxed text-foreground/75">
+                {card.desc}
+              </span>
+              <span class="mt-auto pt-3 text-xs tracking-widest text-foreground/50 uppercase">
+                {card.count}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

@@ -51,7 +51,8 @@ export default defineConfig({
         return (
           (SITE.showArchives || !page.endsWith("/archives")) &&
           !nonCanonicalPaths.has(pathname) &&
-          !archivedPaths.has(pathname)
+          !archivedPaths.has(pathname) &&
+          !/\/start\/[^/]+$/.test(pathname)
         );
       },
     }),
