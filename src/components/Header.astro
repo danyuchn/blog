@@ -31,15 +31,17 @@ const isActive = (path: string) => {
   const target = withBase(path).replace(/\/$/, "");
   return currentPath === target || currentPath.startsWith(`${target}/`);
 };
-const postsActive =
-  rest === "/posts" ||
-  rest.startsWith("/posts/") ||
-  rest === "/en/posts" ||
-  rest.startsWith("/en/posts/");
 const guidesActive =
   rest === "/guides" ||
   rest === "/en/guides" ||
   /^\/posts\/(zh|en)\/[a-z0-9-]+-complete-guide$/.test(rest);
+// A guide post lives under /posts but belongs to the Guides section only.
+const postsActive =
+  !guidesActive &&
+  (rest === "/posts" ||
+    rest.startsWith("/posts/") ||
+    rest === "/en/posts" ||
+    rest.startsWith("/en/posts/"));
 const tagsActive =
   rest === "/tags" ||
   rest.startsWith("/tags/") ||
