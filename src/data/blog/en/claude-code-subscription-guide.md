@@ -13,4 +13,4 @@ description: 'How much does Pro actually give you? Is Max worth it? Why does Cow
 canonicalURL: https://www.agentcrew.cc/blog/posts/en/claude-code-plan-picker
 ---
 
-This post has been merged into [The Usage Economics of AI: Quotas, Plans, Tokenizers, and That Anesthetic Bill](/blog/posts/en/ai-usage-economics). All of the original content lives there now, and that's the only copy that gets updated.
+This post has been merged into [Claude Code Pricing and Plans: Pro vs Max 5x vs Max 20x vs API](/blog/posts/en/claude-code-plan-picker). All of the original content lives there now, and that's the only copy that gets updated.
