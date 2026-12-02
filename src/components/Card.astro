@@ -11,14 +11,15 @@ import Datetime from "./Datetime.astro";
 
 type Props = {
   variant?: "h2" | "h3";
+  uniform?: boolean;
 } & CollectionEntry<"blog">;
 
 const post = Astro.props;
-const { variant: Heading = "h2", id, data, filePath } = post;
+const { variant: Heading = "h2", uniform = true, id, data, filePath } = post;
 const lang = getLangFromPost(post);
 
 const { title, description, tags, featured, ...props } = data;
-const isFeatured = featured ?? false;
+const isFeatured = !uniform && (featured ?? false);
 const tagPages = await listedTagSet(lang);
 ---
 

@@ -7,7 +7,6 @@ import LinkButton from "@/components/LinkButton.astro";
 import StartHere from "@/components/StartHere.astro";
 import GuideShelf from "@/components/GuideShelf.astro";
 import Card from "@/components/Card.astro";
-import GridCard from "@/components/GridCard.astro";
 import { getListedPosts } from "@/utils/getSortedPosts";
 import { filterByLang, type Lang } from "@/utils/i18n";
 import { t } from "@/i18n/ui";
@@ -18,16 +17,13 @@ type Props = { lang: Lang };
 
 const { lang } = Astro.props;
 const other: Lang = lang === "zh" ? "en" : "zh";
-const RECENT_COUNT = 6;
+const RECENT_COUNT = 8;
 
 const posts = await getCollection("blog");
 const sortedPosts = filterByLang(getListedPosts(posts), lang).filter(
   ({ data }) => !data.hideFromHome
 );
-const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
-const recentPosts = sortedPosts
-  .filter(({ data }) => !data.featured)
-  .slice(0, RECENT_COUNT);
+const recentPosts = sortedPosts.slice(0, RECENT_COUNT);
 ---
 
 <Layout
@@ -59,35 +55,14 @@ const recentPosts = sortedPosts
     <StartHere lang={lang} />
 
     {
-      featuredPosts.length > 0 && (
-        <section
-          id="featured"
-          class:list={[
-            "pt-8 pb-8",
-            { "border-b border-border": recentPosts.length > 0 },
-          ]}
-        >
-          <p class="mb-6 text-sm font-semibold tracking-widest text-accent uppercase">
-            {t("home.kickerFeatured", lang)}
-          </p>
-          <ul class="grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredPosts.map(post => (
-              <GridCard {...post} />
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    {
       recentPosts.length > 0 && (
-        <section id="recent-posts" class="pt-10 pb-4">
+        <section id="recent-posts" class="pt-8 pb-4">
           <p class="mb-2 text-sm font-semibold tracking-widest text-foreground/50 uppercase">
             {t("home.kickerRecent", lang)}
           </p>
           <ul>
             {recentPosts.map(post => (
-              <Card variant="h3" {...post} />
+              <Card variant="h3" uniform {...post} />
             ))}
           </ul>
         </section>

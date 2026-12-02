@@ -1,9 +1,9 @@
 ---
 import { getCollection } from "astro:content";
+import dayjs from "dayjs";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
-import Datetime from "@/components/Datetime.astro";
 import { SIGNATURES } from "@/data/signatures";
 import { SITE } from "@/config";
 import { getListedPosts } from "@/utils/getSortedPosts";
@@ -17,17 +17,19 @@ const listed = filterByLang(getListedPosts(posts), "zh").filter(
   ({ data }) => !data.hideFromHome
 );
 
-const groups = SIGNATURES.map(entry => {
+const groups = SIGNATURES.map((entry, idx) => {
   const matches = listed.filter(({ data }) => data.signature === entry.id);
   return {
+    num: String(idx + 1).padStart(2, "0"),
     entry,
     featured: matches[0],
     related: matches.slice(1, 1 + RELATED_LIMIT),
   };
 });
 
-const linkClass =
-  "mt-1 block font-display leading-snug font-bold text-foreground transition-colors duration-150 hover:text-accent focus-visible:ring-1 focus-visible:ring-accent focus-visible:outline-none";
+function shortDate(d: Date): string {
+  return dayjs(d).format("YYYY-MM-DD");
+}
 ---
 
 <Layout
@@ -37,69 +39,93 @@ const linkClass =
 >
   <Header />
   <main id="main-content" class="app-layout pb-16">
-    <h1
-      class="pt-16 font-display text-4xl leading-tight font-black tracking-tight text-foreground sm:text-6xl"
-    >
-      我做的東西
-    </h1>
-    {
-      groups.map(({ entry, featured, related }) => (
-        <section id={`sig-${entry.id}`} class="border-b border-border py-8">
-          <h2 class="font-display text-2xl leading-snug font-bold text-foreground sm:text-3xl">
-            {entry.name}
-          </h2>
-          {entry.oneLiner && (
-            <p class="mt-2 max-w-3xl text-sm leading-relaxed text-foreground/75 sm:text-base">
-              {entry.oneLiner}
-            </p>
-          )}
-          {featured && (
-            <div class="mt-6">
-              <p class="text-xs font-semibold tracking-widest text-foreground/50 uppercase">
-                代表文章
-              </p>
-              <Datetime
-                pubDatetime={featured.data.pubDatetime}
-                modDatetime={featured.data.modDatetime}
-                timezone={featured.data.timezone}
-                class="mt-3 text-sm text-foreground/60"
-              />
-              <a
-                href={getPath(featured.id, featured.filePath)}
-                class:list={[linkClass, "text-xl sm:text-2xl"]}
-              >
-                {featured.data.title}
-              </a>
+    <header class="border-b-2 border-foreground pt-14 pb-8">
+      <h1
+        class="font-display text-4xl leading-tight font-black tracking-tight text-foreground sm:text-5xl"
+      >
+        我做的東西
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-foreground/70">
+        我自己每天在用的工具、規則與導入做法，按主題分成 {groups.length} 項，每項附上代表文章與相關實作。
+      </p>
+    </header>
+
+    <div class="divide-y divide-border">
+      {
+        groups.map(({ num, entry, featured, related }) => (
+          <section id={`sig-${entry.id}`} class="scroll-mt-8 py-9">
+            {/* Level 1: Signature work title (the ONLY Display Serif heading in each group) */}
+            <div class="flex items-baseline gap-3.5">
+              <span class="shrink-0 font-mono text-sm font-bold text-accent tabular-nums">
+                {num}
+              </span>
+              <div class="min-w-0 flex-1">
+                <h2 class="font-display text-2xl leading-snug font-bold text-foreground sm:text-[1.65rem]">
+                  {entry.name}
+                </h2>
+                {entry.oneLiner && (
+                  <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-foreground/70 sm:text-base">
+                    {entry.oneLiner}
+                  </p>
+                )}
+
+                {/* Level 2: Flagship article — clearly nested in a soft wash block with sans font */}
+                {featured && (
+                  <a
+                    href={getPath(featured.id, featured.filePath)}
+                    class="group mt-5 block rounded-lg border border-border border-l-[3px] border-l-accent bg-muted/60 px-4 py-3.5 no-underline transition-colors duration-150 hover:bg-accent-surface"
+                  >
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                      <span class="font-semibold tracking-wider text-accent">
+                        代表文章
+                      </span>
+                      <time
+                        datetime={featured.data.pubDatetime.toISOString()}
+                        class="font-mono text-foreground/50 tabular-nums"
+                      >
+                        {shortDate(featured.data.pubDatetime)}
+                      </time>
+                    </div>
+                    <span class="mt-1.5 block font-app text-base leading-snug font-semibold text-foreground transition-colors group-hover:text-accent">
+                      {featured.data.title}
+                    </span>
+                  </a>
+                )}
+
+                {/* Level 3: Related articles — clean lightweight sans list with right-aligned mono date */}
+                {related.length > 0 && (
+                  <div class="mt-4 pl-3.5 border-l border-border">
+                    <p class="mb-1 text-xs font-medium tracking-wider text-foreground/45">
+                      延伸閱讀
+                    </p>
+                    <ul class="divide-y divide-border/60 list-none">
+                      {related.map(post => (
+                        <li>
+                          <a
+                            href={getPath(post.id, post.filePath)}
+                            class="group flex flex-col gap-0.5 py-2.5 no-underline sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+                          >
+                            <span class="font-app text-sm leading-snug font-normal text-foreground/85 transition-colors group-hover:text-accent sm:text-[0.95rem]">
+                              {post.data.title}
+                            </span>
+                            <time
+                              datetime={post.data.pubDatetime.toISOString()}
+                              class="shrink-0 font-mono text-xs text-foreground/45 tabular-nums"
+                            >
+                              {shortDate(post.data.pubDatetime)}
+                            </time>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
             </div>
-          )}
-          {related.length > 0 && (
-            <div class="mt-6">
-              <p class="text-xs font-semibold tracking-widest text-foreground/50 uppercase">
-                相關文章
-              </p>
-              <ul class="list-none">
-                {related.map(post => (
-                  <li class="border-b border-border py-4">
-                    <Datetime
-                      pubDatetime={post.data.pubDatetime}
-                      modDatetime={post.data.modDatetime}
-                      timezone={post.data.timezone}
-                      class="text-sm text-foreground/60"
-                    />
-                    <a
-                      href={getPath(post.id, post.filePath)}
-                      class:list={[linkClass, "text-lg"]}
-                    >
-                      {post.data.title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </section>
-      ))
-    }
+          </section>
+        ))
+      }
+    </div>
   </main>
   <Footer />
 </Layout>

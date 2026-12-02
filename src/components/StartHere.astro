@@ -1,4 +1,5 @@
 ---
+import { SIGNATURES } from "@/data/signatures";
 import type { Lang } from "@/utils/i18n";
 import { withBase } from "@/utils/withBase";
 
@@ -44,7 +45,7 @@ const topics = lang === "zh" ? zhTopics : [];
           href={withBase("/my-work")}
           class="text-sm text-foreground/50 transition-colors hover:text-accent"
         >
-          全部 13 項 →
+          全部 {SIGNATURES.length} 項 →
         </a>
       </div>
       <ul class="flex flex-wrap gap-2">
