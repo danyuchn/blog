@@ -54,7 +54,7 @@ const recentPosts = sortedPosts
       </div>
     </section>
 
-    <GuideShelf lang={lang} class="border-b border-border" />
+    <GuideShelf lang={lang} variant="compact" class={lang === "en" ? "border-b border-border" : ""} />
 
     <StartHere lang={lang} />
 

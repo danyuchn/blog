@@ -38,7 +38,7 @@ const enPage = lang === "en" ? page.currentPage : otherPage;
   <Header />
   <Main pageTitle={t("posts.title", lang)} pageDesc={t("posts.desc", lang)}>
     {page.currentPage === 1 && (
-      <GuideShelf lang={lang} class="mb-6 border-b border-border pt-0" />
+      <GuideShelf lang={lang} variant="compact" class="mb-6 border-b border-border pt-0" />
     )}
     <ul>
       {page.data.map(data => <Card {...data} />)}

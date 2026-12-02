@@ -1,5 +1,4 @@
 ---
-import { t } from "@/i18n/ui";
 import type { Lang } from "@/utils/i18n";
 import { withBase } from "@/utils/withBase";
 
@@ -7,61 +6,59 @@ type Props = { lang: Lang };
 
 const { lang } = Astro.props;
 
-/** Zh homepage only; the English homepage leads with the guide shelf instead. */
-const zhCards = [
+/** Zh homepage compact pain-point strip linking to /my-work anchors (avoids stacking a second heavy card grid under GuideShelf). */
+const zhTopics = [
   {
-    title: "別再忍受 AI 滿嘴官腔與廢話",
-    desc: "套用白話文規範與收斂模式，把愛掉書袋、愛話癆的 AI，調教成講重點的助手。",
+    label: "去 AI 官腔與廢話",
     href: `${withBase("/my-work")}#sig-1`,
   },
   {
-    title: "AI 說做完了，你敢直接放行嗎？",
-    desc: "建立可逆與不可逆的放手界線，搭配一鍵裁決的審閱頁，讓你省事又不失控。",
+    label: "放行界線與審閱頁",
     href: `${withBase("/my-work")}#sig-7`,
   },
   {
-    title: "為什麼你的 AI 永遠記不住你的習慣？",
-    desc: "規則不是越多越好。砍掉廢規則，換上個人系統卡與判例庫，AI 才會照你的意思做。",
+    label: "個人系統卡與判例",
     href: `${withBase("/my-work")}#sig-5`,
   },
   {
-    title: "不會寫程式，才是用好 AI 的起點",
-    desc: "從挑對主力模型、個資去識別化到語音派工，給專業工作者一套拿來就能跑的工作系統。",
+    label: "零程式工作系統",
     href: `${withBase("/my-work")}#sig-12`,
   },
   {
-    title: "企業導入 AI，現場到底長怎樣？",
-    desc: "拿掉美化的宣傳，直接攤開接案與企業培訓的真實復盤，看團隊怎麼跨過第一道檻。",
+    label: "企業導入現場復盤",
     href: `${withBase("/my-work")}#sig-13`,
   },
 ];
 
-const cards = lang === "zh" ? zhCards : [];
+const topics = lang === "zh" ? zhTopics : [];
 ---
 
-{cards.length > 0 && (
-<section id="start-here" class="border-b border-border pt-8 pb-8">
-  <p class="mb-6 text-sm font-semibold tracking-widest text-accent uppercase">
-    {t("home.start", lang)}
-  </p>
-  <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-    {
-      cards.map(card => (
-        <li>
-          <a
-            href={card.href}
-            class="block h-full border border-border p-4 text-foreground no-underline transition-colors duration-150 hover:bg-accent-surface"
-          >
-            <span class="block font-display text-lg leading-snug font-bold">
-              {card.title}
-            </span>
-            <span class="mt-2 block text-sm leading-relaxed text-foreground/75">
-              {card.desc}
-            </span>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
-</section>
-)}
+{
+  topics.length > 0 && (
+    <section id="start-here" class="border-b border-border py-5">
+      <div class="mb-3 flex items-baseline justify-between gap-4">
+        <p class="text-sm font-semibold tracking-widest text-foreground/60 uppercase">
+          按痛點看我做的工具與方法
+        </p>
+        <a
+          href={withBase("/my-work")}
+          class="text-sm text-foreground/50 transition-colors hover:text-accent"
+        >
+          全部 13 項 →
+        </a>
+      </div>
+      <ul class="flex flex-wrap gap-2">
+        {topics.map(topic => (
+          <li>
+            <a
+              href={topic.href}
+              class="inline-block rounded-md border border-border px-3 py-1.5 text-sm font-medium text-foreground/85 no-underline transition-colors duration-150 hover:border-accent hover:bg-accent-surface hover:text-accent"
+            >
+              {topic.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

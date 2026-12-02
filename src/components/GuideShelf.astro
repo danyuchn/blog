@@ -9,10 +9,17 @@ type Props = {
   lang: Lang;
   /** Show the kicker row with a link to the guides index. */
   showKicker?: boolean;
+  /** "compact" renders a clean editorial hairline directory (for homepage & post list); "cards" renders full description cards (for /guides). */
+  variant?: "cards" | "compact";
   class?: string;
 };
 
-const { lang, showKicker = true, class: className } = Astro.props;
+const {
+  lang,
+  showKicker = true,
+  variant = "cards",
+  class: className,
+} = Astro.props;
 
 const posts = filterByLang(getListedPosts(await getCollection("blog")), lang);
 const bySlug = new Map(
@@ -47,9 +54,17 @@ const cards = GUIDES.flatMap(guide => {
 
 {
   cards.length > 0 && (
-    <section id="guides" class:list={["pt-8 pb-8", className]}>
+    <section
+      id="guides"
+      class:list={[variant === "compact" ? "pt-6 pb-6" : "pt-8 pb-8", className]}
+    >
       {showKicker && (
-        <div class="mb-6 flex items-baseline justify-between gap-4">
+        <div
+          class:list={[
+            "flex items-baseline justify-between gap-4",
+            variant === "compact" ? "mb-3" : "mb-6",
+          ]}
+        >
           <p class="text-sm font-semibold tracking-widest text-accent uppercase">
             {lang === "zh" ? "指南：照順序讀" : "Guides: read in order"}
           </p>
@@ -61,26 +76,52 @@ const cards = GUIDES.flatMap(guide => {
           </a>
         </div>
       )}
-      <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {cards.map(card => (
-          <li>
-            <a
-              href={card.href}
-              class="flex h-full flex-col border border-border p-4 text-foreground no-underline transition-colors duration-150 hover:bg-accent-surface"
-            >
-              <span class="block font-display text-lg leading-snug font-bold">
-                {card.label}
-              </span>
-              <span class="mt-2 block text-sm leading-relaxed text-foreground/75">
-                {card.desc}
-              </span>
-              <span class="mt-auto pt-3 text-xs tracking-widest text-foreground/50 uppercase">
-                {card.count}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
+
+      {variant === "compact" ? (
+        <ol class="divide-y divide-border border-y border-border">
+          {cards.map((card, i) => (
+            <li>
+              <a
+                href={card.href}
+                class="group flex items-baseline justify-between gap-4 px-2 py-3 text-foreground no-underline transition-colors duration-150 hover:bg-accent-surface"
+              >
+                <span class="flex min-w-0 items-baseline gap-3">
+                  <span class="shrink-0 font-mono text-xs font-semibold text-accent tabular-nums">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span class="font-display text-base leading-snug font-bold transition-colors group-hover:text-accent">
+                    {card.label}
+                  </span>
+                </span>
+                <span class="shrink-0 font-mono text-xs tracking-wider text-foreground/50 tabular-nums transition-colors group-hover:text-accent">
+                  {card.count} →
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {cards.map(card => (
+            <li>
+              <a
+                href={card.href}
+                class="flex h-full flex-col rounded-lg border border-border p-4 text-foreground no-underline transition-colors duration-150 hover:bg-accent-surface"
+              >
+                <span class="block font-display text-lg leading-snug font-bold">
+                  {card.label}
+                </span>
+                <span class="mt-2 block text-sm leading-relaxed text-foreground/75">
+                  {card.desc}
+                </span>
+                <span class="mt-auto pt-3 text-xs tracking-widest text-foreground/50 uppercase">
+                  {card.count}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   )
 }

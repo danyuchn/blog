@@ -49,6 +49,17 @@ html[data-theme="dark"] {
   body {
     @apply flex min-h-svh flex-col bg-background font-app text-foreground selection:bg-accent/75 selection:text-background;
   }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    word-break: auto-phrase;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
   a,
   button {
     @apply outline-offset-1 outline-accent focus-visible:no-underline focus-visible:outline-2;
