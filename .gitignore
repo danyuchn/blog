@@ -39,3 +39,6 @@ scripts/categories/
 # lychee link check (local runs)
 .lycheecache
 lychee/
+
+# OG image disk cache
+.cache/

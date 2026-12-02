@@ -17,15 +17,19 @@ const listed = filterByLang(getListedPosts(posts), "zh").filter(
   ({ data }) => !data.hideFromHome
 );
 
-const groups = SIGNATURES.map((entry, idx) => {
+const groups = SIGNATURES.map(entry => {
   const matches = listed.filter(({ data }) => data.signature === entry.id);
   return {
-    num: String(idx + 1).padStart(2, "0"),
     entry,
     featured: matches[0],
     related: matches.slice(1, 1 + RELATED_LIMIT),
   };
-});
+})
+  .filter(({ featured }) => Boolean(featured))
+  .map((group, idx) => ({
+    num: String(idx + 1).padStart(2, "0"),
+    ...group,
+  }));
 
 function shortDate(d: Date): string {
   return dayjs(d).format("YYYY-MM-DD");

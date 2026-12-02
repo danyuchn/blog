@@ -1,11 +1,23 @@
 ---
+import { getCollection } from "astro:content";
 import { SIGNATURES } from "@/data/signatures";
-import type { Lang } from "@/utils/i18n";
+import { getListedPosts } from "@/utils/getSortedPosts";
+import { filterByLang, type Lang } from "@/utils/i18n";
 import { withBase } from "@/utils/withBase";
 
 type Props = { lang: Lang };
 
 const { lang } = Astro.props;
+
+const listedZh =
+  lang === "zh"
+    ? filterByLang(getListedPosts(await getCollection("blog")), "zh").filter(
+        ({ data }) => !data.hideFromHome
+      )
+    : [];
+const visibleSignatureCount = SIGNATURES.filter(entry =>
+  listedZh.some(({ data }) => data.signature === entry.id)
+).length;
 
 /** Zh homepage compact pain-point strip linking to /my-work anchors (avoids stacking a second heavy card grid under GuideShelf). */
 const zhTopics = [
@@ -45,7 +57,7 @@ const topics = lang === "zh" ? zhTopics : [];
           href={withBase("/my-work")}
           class="text-sm text-foreground/50 transition-colors hover:text-accent"
         >
-          全部 {SIGNATURES.length} 項 →
+          全部 {visibleSignatureCount} 項 →
         </a>
       </div>
       <ul class="flex flex-wrap gap-2">
