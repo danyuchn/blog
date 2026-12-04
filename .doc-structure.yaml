@@ -14,6 +14,7 @@ dirs:
   - {path: ".claude/templates/*.md", naming: kebab}
   - {path: ".claude/checklists/*.md", naming: kebab}
 exempt:
+  # orphans / duplicates / refs: published posts, pages and fixtures are content or test data, not linked docs; duplicated and quoted paths are by design
   orphans: ["src/data/blog/**", "src/pages/**", "scripts/fixtures/**"]
   duplicates: ["src/data/blog/**", ".codex/**", "scripts/fixtures/**"]
   refs: ["src/data/blog/**", ".claude/specs/**", ".claude/templates/**"]
