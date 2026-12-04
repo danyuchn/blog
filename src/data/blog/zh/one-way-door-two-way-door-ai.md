@@ -1,6 +1,6 @@
 ---
 author: Dustin Yuchen Teng
-pubDatetime: 2026-12-04T04:00:00Z
+pubDatetime: 2026-12-04T02:00:00Z
 title: 用 AI 前先問這句話：做錯了能不能退回來？
 slug: zh/one-way-door-two-way-door-ai
 featured: false

@@ -1,6 +1,6 @@
 ---
 author: Dustin Yuchen Teng
-pubDatetime: 2026-12-04T04:00:00Z
+pubDatetime: 2026-12-04T02:00:00Z
 title: "Ask This Before Using AI: Can You Undo It?"
 slug: en/one-way-door-two-way-door-ai
 featured: false
