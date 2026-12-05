@@ -4,7 +4,7 @@ pubDatetime: 2026-12-07T04:00:00Z
 title: 越用 AI 越亂，不是你學得不夠多，是你一直在吃上一階的毒藥
 slug: zh/ai-collaboration-four-stages
 featured: false
-draft: false
+draft: true
 tags:
   - ai-workflow
   - ai-education

@@ -4,7 +4,7 @@ pubDatetime: 2026-12-07T04:00:00Z
 title: "Why AI Makes Your Work Messier, and the Four Stages to Fix It"
 slug: en/ai-collaboration-four-stages
 featured: false
-draft: false
+draft: true
 tags:
   - ai-workflow
   - ai-education
