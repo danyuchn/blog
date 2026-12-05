@@ -78,4 +78,6 @@ So at this stage, stop chasing the newest tools. Pull 10 to 20 real past cases a
 
 The easiest trap to step into when working with AI is never moving too slowly. It is rushing out to buy gear for the next stage before clearing the one right under your feet. Fix the stage that hit closest to home just now, and a lot of the chaos you thought needed pricier tools will disappear on its own without installing a single new thing.
 
+Not sure which stage you are stuck at? The [3-minute AI collaboration check](https://www.agentcrew.cc/checkup) (in Traditional Chinese for now) asks 8 questions about what you actually did in the past two weeks. No jargon and no email needed; it shows where you are stuck and the one step to take this week.
+
 If you want to keep organizing how you work, from starter setup all the way to regular cleanup, pick a post to start with from [this reading path on setting up your AI workflow](/blog/posts/en/harness-complete-guide). Tools expire in six months. The order of these four stages does not.
