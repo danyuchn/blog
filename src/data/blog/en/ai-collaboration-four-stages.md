@@ -1,6 +1,6 @@
 ---
 author: Dustin Yuchen Teng
-pubDatetime: 2026-12-07T04:00:00Z
+pubDatetime: 2026-12-05T04:00:00Z
 title: "Why AI Makes Your Work Messier, and the Four Stages to Fix It"
 slug: en/ai-collaboration-four-stages
 featured: false
