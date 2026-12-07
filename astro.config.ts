@@ -12,6 +12,7 @@ import {
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import { SITE } from "./src/config";
 import rehypeInlineCta from "./src/utils/plugins/rehypeInlineCta";
+import remarkCjkFriendly from "./src/utils/plugins/remarkCjkFriendly";
 import { readdirSync, readFileSync } from "node:fs";
 
 // Posts whose canonicalURL points to another post are merged duplicates;
@@ -60,6 +61,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [
+        remarkCjkFriendly,
         remarkToc,
         [remarkCollapse, { test: "Table of contents" }],
       ],
