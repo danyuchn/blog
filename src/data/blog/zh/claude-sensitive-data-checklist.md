@@ -1,6 +1,7 @@
 ---
 author: Dustin Yuchen Teng
 pubDatetime: 2026-06-08T04:00:00Z
+modDatetime: 2026-12-08T04:00:00Z
 title: "用 Claude 處理敏感資料前必知"
 slug: zh/claude-sensitive-data-checklist
 featured: false
@@ -20,6 +21,7 @@ archived: true
 ## 資料保留時間
 
 - 刪除後最多殘留後端 30 天
+- Claude Code 對話：設定裡的「Delete sessions stored by Anthropic」可永久刪除 Anthropic 伺服器上的副本（本機對話不受影響，雲端 session 另外管理）
 - ClaudeCode API logs：7 天
 - Enterprise + ZDR：零保留（需主動申請）
 - 協助改善 Claude：去識別化最多 5 年

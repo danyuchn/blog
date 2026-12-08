@@ -1,6 +1,7 @@
 ---
 author: Dustin Yuchen Teng
 pubDatetime: 2026-06-08T04:00:00Z
+modDatetime: 2026-12-08T04:00:00Z
 title: "Claude and Sensitive Data: Retention Windows, Enterprise Terms, and What to Check First"
 slug: en/claude-sensitive-data-checklist
 featured: false
@@ -20,6 +21,7 @@ A few things to get straight before you hand sensitive data to Claude.
 ## Data Retention Windows
 
 - After deletion, up to 30 days residual on the backend
+- Claude Code sessions: the "Delete sessions stored by Anthropic" setting permanently deletes Anthropic's server-side copies (sessions stored locally are not affected; cloud sessions are managed separately)
 - ClaudeCode API logs: 7 days
 - Enterprise + ZDR: zero retention (must opt in)
 - Helping improve Claude: de-identified, up to 5 years
