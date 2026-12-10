@@ -55,3 +55,36 @@ export async function submitNewsletter(input: {
     return { ok: false, error: "" };
   }
 }
+
+export type BannerEvent = {
+  dateLabel: string;
+  title: string;
+  href: string;
+  cta: string;
+};
+
+/**
+ * The event the agentcrew.cc site banner shows right now (/api/banner, same
+ * origin through the /blog proxy). null when nothing is open, off the brand
+ * host, or the request fails or takes longer than timeoutMs.
+ */
+export async function fetchBannerEvent(
+  timeoutMs = 2500
+): Promise<BannerEvent | null> {
+  if (!isBrandHost()) return null;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch("/api/banner", { signal: controller.signal });
+    if (!res.ok) return null;
+    const body = (await res.json()) as { item?: BannerEvent | null };
+    const item = body.item;
+    if (!item || !item.title || !item.cta || !item.href?.startsWith("/"))
+      return null;
+    return item;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}

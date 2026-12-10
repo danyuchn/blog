@@ -445,6 +445,7 @@ const relatedPosts = (() => {
     isBrandHost,
     isFormPreview,
     submitNewsletter,
+    fetchBannerEvent,
   } from "@/utils/newsletterClient";
 
   const currentPostSlug = () =>
@@ -638,10 +639,43 @@ const relatedPosts = (() => {
       });
   }
 
-  upgradeInlineNewsletter();
+  /* The post-end box stays the newsletter, so the inline line (zh only) shows
+     the event the agentcrew.cc site banner is promoting. With no open event,
+     off the brand host, or when /api/banner fails, it stays the newsletter. */
+  async function initInlineCta() {
+    const blocks = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-inline-newsletter]")
+    ).filter(b => b.dataset.upgraded !== "1" && !b.dataset.inlineEvent);
+    const event = blocks.length ? await fetchBannerEvent() : null;
+    if (event) {
+      const slug = currentPostSlug().replace(/^(zh|en)\//, "");
+      const url = new URL(event.href, location.origin);
+      url.searchParams.set("utm_source", "blog");
+      url.searchParams.set("utm_medium", "post_inline");
+      url.searchParams.set("utm_campaign", "event");
+      url.searchParams.set("utm_content", slug);
+      blocks.forEach(block => {
+        if (block.dataset.upgraded === "1") return;
+        block.dataset.inlineEvent = "1";
+        block.removeAttribute("data-inline-newsletter");
+        const lead = document.createElement("span");
+        lead.className = "newsletter-lead";
+        lead.textContent = `近期活動：${event.dateLabel} ${event.title}　`;
+        const link = document.createElement("a");
+        link.href = url.toString();
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = `${event.cta} →`;
+        block.replaceChildren(lead, link);
+      });
+    }
+    upgradeInlineNewsletter();
+  }
+
+  initInlineCta();
   initNewsletterBox();
   document.addEventListener("astro:page-load", () => {
-    upgradeInlineNewsletter();
+    initInlineCta();
     initNewsletterBox();
   });
 
@@ -661,6 +695,8 @@ const relatedPosts = (() => {
     let ctaLocation: string | undefined;
     if (link.closest("[data-cta-location='post_end']")) {
       ctaLocation = "post_end";
+    } else if (link.closest("[data-inline-event]")) {
+      ctaLocation = "post_inline_event";
     } else if (link.closest(".post-inline-cta")) {
       ctaLocation = "post_inline";
     }
