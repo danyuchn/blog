@@ -646,16 +646,19 @@ const relatedPosts = (() => {
     const blocks = Array.from(
       document.querySelectorAll<HTMLElement>("[data-inline-newsletter]")
     ).filter(b => b.dataset.upgraded !== "1" && !b.dataset.inlineEvent);
-    const event = blocks.length ? await fetchBannerEvent() : null;
-    if (event) {
+    if (!blocks.length) return;
+    // Claim the blocks before awaiting: the top-level call and astro:page-load
+    // both run on first load, and the second call must skip them.
+    blocks.forEach(b => (b.dataset.inlineEvent = "pending"));
+    const event = await fetchBannerEvent();
+    const url = event ? new URL(event.href, location.origin) : null;
+    if (event && url && url.origin === location.origin) {
       const slug = currentPostSlug().replace(/^(zh|en)\//, "");
-      const url = new URL(event.href, location.origin);
       url.searchParams.set("utm_source", "blog");
       url.searchParams.set("utm_medium", "post_inline");
       url.searchParams.set("utm_campaign", "event");
       url.searchParams.set("utm_content", slug);
       blocks.forEach(block => {
-        if (block.dataset.upgraded === "1") return;
         block.dataset.inlineEvent = "1";
         block.removeAttribute("data-inline-newsletter");
         const lead = document.createElement("span");
@@ -668,6 +671,8 @@ const relatedPosts = (() => {
         link.textContent = `${event.cta} →`;
         block.replaceChildren(lead, link);
       });
+    } else {
+      blocks.forEach(b => delete b.dataset.inlineEvent);
     }
     upgradeInlineNewsletter();
   }

@@ -79,7 +79,9 @@ export async function fetchBannerEvent(
     if (!res.ok) return null;
     const body = (await res.json()) as { item?: BannerEvent | null };
     const item = body.item;
-    if (!item || !item.title || !item.cta || !item.href?.startsWith("/"))
+    if (!item || !item.title || !item.cta || !item.href) return null;
+    // Same-origin paths only: "//host" and "/\\host" also start with "/".
+    if (new URL(item.href, location.origin).origin !== location.origin)
       return null;
     return item;
   } catch {
