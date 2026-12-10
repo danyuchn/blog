@@ -1,10 +1,10 @@
 ---
 author: Dustin Yuchen Teng
-pubDatetime: 2026-12-10T04:00:00Z
+pubDatetime: 2026-12-10T15:30:00Z
 title: '別把權限交給 Meta 的 AI 個人代理：用 Tailscale 單埠小信箱，把 Muse 降級成只進 Meta 拿資料的派遣工'
 slug: zh/muse-meta-worker-tailscale
 featured: false
-draft: true
+draft: false
 tags:
   - security
   - ai-workflow
@@ -56,20 +56,7 @@ Muse 剛出來時，大家都在說好用。我自己試完只覺得沮喪，甚
 
 整個架構很樸素，甚至有點原始，但正因為原始才安全：
 
-```text
-[Main AI: Claude Code]           <-- 在你的電腦上，掌握知識庫與決策，負責排題和收答案
-         |
-         | write question to queue/
-         v
-[Mailbox Server :8790]           <-- 電腦上的單埠小信箱，只認 Muse 的位址
-         ^
-         | Tailscale (poll every 15m, GET /task & POST /reply)
-         |
-[Muse (Meta Cloud)]              <-- 跑在 Meta 雲端，已拔掉工作資料連接器，碰不到電腦其他服務
-         |
-         v
-[FB / IG / Threads / Messenger / Meta Ads]
-```
+[![架構圖：電腦上的 Claude Code 把問題寫進只開 8790 連接埠的小信箱，Meta 雲端的 Muse 透過 Tailscale 每 15 分鐘來拿題，進 Facebook、Instagram、Messenger、Meta 廣告查完再交回答案](/blog/assets/posts/muse-meta-worker-tailscale/1-architecture.jpg)](/blog/assets/posts/muse-meta-worker-tailscale/1-architecture.jpg)
 
 我的主力 AI（Claude Code）才是大腦，知道我的知識庫和工作脈絡；Muse 什麼都不知道，它只負責每 15 分鐘透過 Tailscale 走到我電腦門口的小信箱，看看有沒有新問題，有的話進 Meta 查完把答案投回來，沒事就安靜退下。
 
@@ -82,6 +69,8 @@ Muse 剛出來時，大家都在說好用。我自己試完只覺得沮喪，甚
 1. **拔掉工作資料連接器**：把 Muse 原本接著的 Google 日曆、Google 文件、雲端硬碟、試算表和 GitHub 這類工作資料連接器都拔掉。我的電腦、程式碼和工作文件不在它碰得到的地方，至於 Meta App 裡的資料本來就在 Meta 那邊，Muse 只是幫我進去拿。
 2. **網路層鎖死單一連接埠**：在 Tailscale 裡給 Muse 貼上專屬標籤，存取規則只准它連我電腦上小信箱的那一個連接埠（8790）。我的 Mac、筆電、iPad、iPhone 彼此照舊全部互通，只有 Muse 被隔在門外，連電腦上的遠端登入或檔案分享服務都碰不到。
 3. **只回答問題，不透過信箱下操作指令**：排進小信箱的題目永遠只問「幫我查什麼」，絕不放「幫我去發文、回私訊、付款」。要它真的動手做事，只能由我本人在 Muse 對話裡親自交代，它也會跳出確認卡等我在手機上按。而且 Muse 本身有系統層的安全檢查，會把外部拿到的內容當成純資料，如果內容夾帶要它做事的指令，它會自己停下來，這個檢查連使用者都關不掉，剛好跟我們的設計完全同向。
+
+[![Muse 碰得到與碰不到的範圍：只碰得到小信箱和 Meta App 裡的資料，電腦上其他服務、其他裝置、工作文件與程式碼都碰不到](/blog/assets/posts/muse-meta-worker-tailscale/2-reach.jpg)](/blog/assets/posts/muse-meta-worker-tailscale/2-reach.jpg)
 
 實際用起來，什麼時候不用管它、什麼時候要你本人出手，邊界也很乾淨：
 
@@ -100,6 +89,8 @@ Muse 剛出來時，大家都在說好用。我自己試完只覺得沮喪，甚
 ## 實測：70 分鐘從零跑通，三關驗收數據
 
 這套東西是在 2026 年 12 月 10 日晚上（曼谷時間）從頭摸索出來的：20:23 我開始問 Claude Code 怎麼做，到 21:34 無人值守排程跑通，全程大約 **70 分鐘**。測試環境是我一直開著的 Mac mini、主力 AI 是 Claude Code，兩端透過 Tailscale 連線，20:21 到 20:22 先把 Muse 原本接著的 Google 日曆、Google 文件、雲端硬碟、試算表和 GitHub 這類工作資料連接器都斷開。
+
+[![2026 年 12 月 10 日 20:21 到 21:34 的時間線，依當天紀錄重建：26 秒第一趟來回、0.75 秒與 8 秒的隔離測試、13 分鐘後無人值守自動領題](/blog/assets/posts/muse-meta-worker-tailscale/3-timeline.jpg)](/blog/assets/posts/muse-meta-worker-tailscale/3-timeline.jpg)
 
 ### 第一關：手動喊一聲，26 秒完成第一趟來回
 
@@ -188,6 +179,8 @@ Muse 剛出來時，大家都在說好用。我自己試完只覺得沮喪，甚
 
 所有資料都是電腦資料夾裡的純文字檔：`queue/`（待答）、`done/`（已答題目）、`answers/`（收到的答案）、`access.log`（誰幾點來過）。
 
+[![一題的時序：Claude Code 排題、Muse GET /task 領題、進 Meta 查資料、POST /reply 交回、Claude Code 讀到答案](/blog/assets/posts/muse-meta-worker-tailscale/4-lifecycle.jpg)](/blog/assets/posts/muse-meta-worker-tailscale/4-lifecycle.jpg)
+
 以下是**最小可運作版本**（存成 `mailbox_server.py`，把位址換成實際值或透過環境變數傳入）：
 
 ```python
@@ -273,6 +266,10 @@ if __name__ == "__main__":
         path_of(sub)
     http.server.ThreadingHTTPServer((BIND, PORT), Handler).serve_forever()
 ```
+
+[![小信箱的判斷流程：來源不是 Muse 回 403，GET /task 回最舊一題，POST /reply 編號對上就存答案，對不上就另存](/blog/assets/posts/muse-meta-worker-tailscale/5-mailbox-flow.jpg)](/blog/assets/posts/muse-meta-worker-tailscale/5-mailbox-flow.jpg)
+
+[![題目的狀態變化：queue 待答、被讀過仍待答、編號對上移到 done 與 answers、對不上另存 unmatched](/blog/assets/posts/muse-meta-worker-tailscale/6-question-states.jpg)](/blog/assets/posts/muse-meta-worker-tailscale/6-question-states.jpg)
 
 接著請 AI 幫你補齊兩件事：
 1. **設成常駐服務**：在 Mac 上用 `launchd` 設定開機自動啟動並開啟 `KeepAlive`（掛掉或 Tailscale 還沒就緒時會自動重試）。
