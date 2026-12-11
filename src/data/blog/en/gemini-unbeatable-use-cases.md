@@ -13,42 +13,46 @@ description: 'People in the AI agent crowd love to dunk on Gemini, but it still 
 archived: true
 ---
 
-In AI agent circles, Codex and Claude hog almost the entire spotlight. Almost anyone who builds agents regularly has complained about Gemini at some point.
+If you have ever edited video, you know how brutal that final check before publishing is. You watch the cut three or four times, hit upload, and only then spot a few seconds where the audio drifts out of sync, two subtitle lines stack on top of each other, or a transition flickers for a split second.
 
-Kick it out of your toolbox over that, though, and you miss a few jobs where it barely has any competition. The moment you drop a full video straight into it and watch it catch out-of-sync audio, overlapping text, and frame flickers at ridiculous speed, it really feels like a hidden gem. For the workflows below, other models still can't beat it.
+Lately in the AI agent crowd, almost all the chatter revolves around OpenAI's coding agent Codex and Anthropic's conversational model Claude. Practically everyone building automated workflows has dunked on Google's Gemini at some point. Kicking it out of your toolbox because of that, though, is a serious mistake. I ended up finding a hidden gem inside Gemini: it is natively multimodal from the ground up, meaning it takes in a whole video, a full music track, or a scanned book page directly without converting everything into text first. Pair that capability with how cheap it runs, and no other model right now can touch it on the four jobs below.
 
-## Drop Video Straight In: From Clip Hunting to Post-Edit QA
+## Feed it the whole video: from finding family clips to catching edit glitches
 
-Most people still treat models as tools that only read text and images, so whenever video shows up they start hacking workarounds. A student of mine had a huge pile of family vacation footage and wanted to pull out every clip with family members in it, ditching the pure scenery and random passersby. Hand that to Claude and you have to extract frames one by one and classify each image, which turns into a slow, tedious mess. With Gemini, it just watches the video in one shot and marks the exact segments where the people you want appear.
+Most models take the long way around with video by chopping a file into still screenshots and inspecting them one by one.
 
-What really surprised me, though, is using it for post-edit QA. Because it is natively multimodal, Gemini takes the raw video directly and tears through every detail at crazy speed: out-of-sync audio, overlapping text, random frame flickers. For anyone editing video, it's a total cheat code.
+A student of mine once shot a mountain of family vacation footage and wanted to pull only the clips with family members in them, tossing out the pure scenery and random passersby. Handing that job to Claude means extracting frames one at a time and running image recognition on each frame, a slow, painful slog. Gemini understands what is happening across the entire video in one go and marks the exact segments where the people you want show up.
 
-Getting started with this is dead simple. Someone asked me whether this kind of usage counts against your monthly API credits, and yes, it does. You just use a standard API key and set the parameter string according to the official docs. A reader pointed out you can even cover this with your monthly free API credits and barely spend anything. My reply was straight up: "Yeah, 0.1/ 1M tokens is honestly a steal."
+Where it really shines is doing a fine-grained QA pass after an edit. Because Gemini ingests video natively, you drop your finished cut straight in and it sweeps through every detail at ridiculous speed: audio out of sync with the picture, overlapping text, brief frame flickers. It catches all of it, which makes it a lifesaver in the editing room.
 
-Flip it around, though, and this kind of decision model can just as easily be used for darker stuff. If Chinese livestreaming or social platforms plug something like this in to kill streams or police comments, it would probably be faster, sharper, and way more convenient for them (?).
+Trying this yourself is straightforward too. A reader once asked whether video input comes out of the same monthly API allowance (an API is the interface that lets your code talk directly to a model), and yes, it does. Grab a standard API key, set the parameters from the official docs, and run it. One reader mentioned you can burn through the free monthly API credits on this and save a ton, and I told him flat out: "Yeah, 0.1 / 1M token is an absolute steal" (tokens are the units models use to meter usage).
 
-## Audio Understanding That Actually Hears the Melody
+Flip that around, though, and decision models can obviously be used for darker stuff too. Think of livestreaming and social platforms in China: cutting off a live broadcast or throttling online comments gets faster, sharper, and way more convenient (?).
 
-Native multimodality doesn't stop at video. Audio is another spot where Gemini pulls ahead.
+## Beyond transcripts: it actually hears the chorus and the bridge
 
-It goes way past basic speech-to-text. It handles multiple speakers, picks up on tone of voice, and can even "hear" the exact spots where a chorus or a transition lands inside a melody. I messed around with mixing tracks in Strudel once and had Gemini identify the section transitions in my audio clips, and its accuracy was crazy high. Neither Claude nor GPT can do that right now.
+That same ability to take in raw media directly pays off just as well with audio.
 
-## Book-Scan OCR: It Even Gives You the Image Coordinates
+Plenty of people assume AI audio processing stops at speech-to-text transcription, yet Gemini can listen to actual music. On top of telling different speakers apart and picking up vocal tone, it follows a melody well enough to pinpoint the exact timestamps where a chorus or a bridge lands.
 
-Another student ran into a different problem: digitizing scanned books.
+Back when I was messing around with DJ transitions in Strudel, I had Gemini listen to my tracks and mark the section changes, and its accuracy was spot on. Right now, neither Claude nor OpenAI's GPT can hear musical structure directly like that.
 
-Hand that job to Claude and non-Latin scripts tend to get rocky, while detecting illustrations on the page is pretty hit-or-miss. Gemini reads the text accurately and also returns the coordinates of each figure inside the full-page scan, so your downstream code can crop them out directly. That is super practical when you're building a book-digitization pipeline.
+## Digitizing scanned books: reading text and boxing every illustration
 
-## Bulk Data Cleaning: Flash Lite Wins on Value
+Moving from video and audio back to static paper, Gemini is also on home turf when you have a batch of scanned books to convert into digital files through OCR (optical character recognition).
 
-Zooming back out from multimodality to plain old long-context work and bulk data cleaning, Gemini's Flash Lite still holds its own.
+Another student needed to digitize a stack of scanned books. Give that job to Claude and accuracy drops as soon as you hit non-Latin scripts, while its detection of embedded illustrations on the page leaves plenty to be desired.
 
-Among closed-source models outside China, Flash Lite has the best price-to-performance ratio. If you don't trust Chinese API endpoints, don't want to route through third-party services like OpenRouter, and can't host a local model yourself, Gemini is one of the most practical options out there.
+Gemini reads multilingual text inside page scans accurately, and better yet, it returns the bounding-box coordinates of every illustration inside the full image file. Anyone who builds automated pipelines knows how handy that is: your downstream script grabs those coordinates, crops the figures straight out, and saves them, snapping the whole book-digitization pipeline together in one move.
 
----
+## Bulk text cleaning: the practical pick when you want cheap and safe
 
-People who constantly trash Gemini usually just haven't seen enough use cases. Every model has its sweet spot, and picking a tool isn't picking a camp. If your impression of Gemini is still stuck on coding or running agents, drop your next edited video straight into it for a detail-by-detail check. One try will probably change your mind.
+Those first three jobs lean on heavy video, audio, and image skills, yet even on plain text grunt work like chewing through massive documents or cleaning bulk datasets, Gemini's Flash Lite model wears the price-to-performance crown.
+
+Among closed-source commercial models outside China, Flash Lite offers the best value for the money. Data-cleaning projects regularly run into the same real-world constraints: you do not trust Chinese API endpoints, you would rather not route your data through a third-party relay like OpenRouter, and you do not have the hardware to host a local model yourself. Draw a circle around all three constraints and Gemini is one of the most practical options standing.
+
+At the end of the day, people who write off Gemini across the board usually have not run into enough different workloads yet. Every model has its sweet spot, and picking tools was never supposed to be about picking a team. Next time you finish cutting a video and get ready to export, toss the whole file to Gemini for a detail pass. Watching it flag an audio drift or an overlapping subtitle will probably change your mind.
 
 <!--
-2026-12-11 merged and rewritten in full: folded in native Gemini video detail-by-detail QA, thoughts on negative uses of decision models, and discussion on API key setup and usage cost; reorganized the four scenarios around native multimodality and price-to-performance, removed the standalone conclusion section, and folded it into a single closing paragraph.
+2026-12-11 Merged and rewritten in full: folded in Gemini native video detail-level QA, reflections on malicious uses of decision models, and discussion of API key setup and usage costs; reorganized the four scenarios around native multimodality and price-to-performance, and removed the standalone conclusion section in favor of a single closing paragraph.
 -->

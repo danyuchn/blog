@@ -12,84 +12,88 @@ tags:
 description: 'When can you just tell AI "you know what I want" and step back, and when shouldn''t you? Reversibility, follow-up checks, and whether you''re actually willing to accept answers beyond what you know.'
 ---
 
-Lately, the line I say most often to Neon (one of Google's Gemini models) sounds a little ridiculous out loud:
+The most annoying moment when you're getting AI to do work for you is probably when it stops mid-run and dumps a long list of questions in your lap, waiting for you to decide.
 
-"Go ahead and do it. You know what I want."
+Anyone who uses ChatGPT, Claude, or Gemini has seen the prompt-writing tutorials: fill in all the background, assign a clear role, break down every step, lock down the output format, as if leaving out half a sentence will send the whole thing off the rails. Yet the line I say most often these days to Neon (one of Google's Gemini models) is the exact opposite:
 
-I don't even bother typing my usual command telling it to keep going until the goal is met. I just drop that line and walk away. "And the result actually matched what I wanted." I caught myself asking: "Does this count as delusional prompting?"
+"Go ahead and run with it. You know what I want."
 
-If you use ChatGPT, Claude, or Gemini regularly, you've probably seen plenty of guides on how to write prompts: fill in the background, set the role, break down every step, lock down the output format. Leave out one detail, and the AI goes off the rails. So when I say something like that, it really does sound lazy, maybe even irresponsible.
+I don't even bother typing my usual instruction telling it to keep going until the goal is done. I toss that line in and walk away. "And the result actually matched what I wanted." When I saw how it turned out, even I couldn't help asking myself: "Does this count as delusional prompting?"
 
-Forget whether the model and I have some special rapport. Two much more practical questions are worth thinking about: how do I decide what I can hand off like this, and what bottleneck shows up once I actually let go?
+Sounds lazy, right? After talking with readers over the past few days, though, I think three things are worth unpacking: how people worked their way up to this almost hands-off style, which tasks you can let go of like this and which ones you can't, and whether you can stomach the answers it gives you once you really do let go.
 
-## From Rulebooks to the "Telepathy Era"
+## Prompts kept getting thicker, only to end up in the "psychic era"
 
-A reader once mapped out how people's communication with AI has evolved, and you can picture every step of it. First came the fumbling stage, where you just asked it to do something. Then came role-playing, even assigning multiple roles to collaborate at once. After that, people started feeding in project docs, past logs, persistent memory, and dedicated skills, setting up tools, permissions, and test environments so the AI could loop on a goal on its own, or even spin up its own team of agents, split up tasks, and cross-review each other, all the way to autonomous operations with defined responsibilities and budgets.
+A few days ago, a reader mapped out how people's communication with AI has evolved, and it hit home for me.
 
-The whole progression started looking more and more like writing a corporate handbook. After reading it, I couldn't help adding one final stage at the end, the "Telepathy Era":
+At the start, everyone was just feeling things out and asking AI to do a single task. Later we learned role-play, even calling up several roles at once to collaborate. Further down the line, people started feeding it project docs, history logs, saved memory, and custom skills, while setting up tools, permissions, test environments, and verification checks so it could loop toward a goal on its own. At the far end of that progression, you hand over responsibilities, goals, a budget, and permissions, then tell it to assemble its own team, assign tasks, cross-check the work, and report back only when needed.
 
-"You know what I want. Just go do it, decide everything yourself, and if there's a problem, I'll come back and settle the score with you."
+Look at that whole arc and talking to AI starts to resemble writing a thick corporate policy manual. After reading that list, I couldn't resist adding one more stop at the bottom, which I called the "psychic era":
 
-People used to call working with AI by feel "vibe coding." I joked that I had "really gone from vibe coding to delusional coding," "or maybe manifestation coding (?)."
+"You know what I want, just go do it, decide everything yourself, and if anything goes wrong I'll come back and settle the score with you"
 
-Jokes aside, when actual decisions come up, I do draw a clear line.
+At this point, I joke that I've "gone all the way from vibe coding to delusional coding," "or maybe call it manifestation coding (?"
 
-## When You Can Let Go, and When You Can't
+Jokes aside, when real decisions are on the table, I still draw a clear line in my head.
 
-When you get AI to do real work, you often hit an annoying moment: it gets partway through, then dumps a pile of decisions back on your lap. Most people's first instinct is to answer the small ones they understand and ask the AI to explain the bigger ones they don't.
+## Whether you can let go comes down to whether you can undo a mistake
 
-Going through them one by one like that is still micromanaging. Instead, I tell it straight up:
+Back to that opening scene: when AI drops a pile of decisions on you all at once, what do you usually do?
 
-"Figure out for yourself what's reversible and what isn't. For anything reversible, use your own judgment. You have my permission to just do it and attach your reasoning. If I want to overturn it, I'll come back to you."
+Most people start by knocking out the small questions they already know how to answer, then ask the AI to explain the bigger ones they don't quite follow. That sounds reasonable, except as long as you're grading items line by line, you're still babysitting and micromanaging the whole run, and you're still the one getting worn out.
 
-Then I add one more line:
+When that happens now, I flip it around and throw the ball right back:
 
-"Once you're done, set up a schedule to come back in X days and measure whether anything went wrong in the meantime."
+"Figure out on your own which ones are reversible and which ones are irreversible. For the reversible ones, use your own judgment, I authorize you to just do them and attach your reasons. If I want to overturn anything, I'll come back to you."
 
-That's the whole test for whether you can hand something off telepathically. The core question is simple: [first ask whether you can undo it if it goes wrong](/blog/posts/en/one-way-door-two-way-door-ai).
+Saying that alone isn't enough. I follow it with one more line as a follow-up check:
 
-As long as a mistake can be rolled back, you can ask the model to include its reasoning, keep the option to overturn it, and schedule a check a few days later to see if anything broke. That's when letting go makes sense. You don't need to step in at every small fork in the road. Just let the smarter model make the call.
+"Once you're done, set up a schedule for me to come back and measure in X days to see if anything broke during this period."
 
-As for how to handle irreversible decisions, those few lines don't say. The authority I'm giving it only covers the reversible part.
+Put those two lines together and you have my standard for letting go. The principle comes down to one sentence: [first ask, "if this goes wrong, can we roll it back?"](/blog/posts/en/one-way-door-two-way-door-ai).
 
-Once you learn where that line sits, you can finally stop micromanaging everything and "let the kid (the model) who has grown up and gotten smart run free."
+As long as a mistake can be undone, there's no reason for the work to sit around waiting for your nod. Authorize the AI to make the call, require it to attach its reasoning so you have something to check if you want to reverse course later, and schedule a check-in a few days out to see whether anything broke in the meantime. As for irreversible decisions you can't walk back once they go wrong, those two lines never authorize the AI to touch them, so they stay out of bounds by default.
 
-## The Cost of Letting Go: Can You Accept Answers Beyond What You Know?
+Once you draw that line, things get a lot lighter, because you finally stop micromanaging and become willing to "let the kid (the model) who has grown up and gotten smart run free."
 
-Even if you draw the line between reversible and irreversible cleanly, once you actually let go, you run into a very human wall.
+## The real price of letting go: whether you dare to try it its way once
 
-A reader pointed out an easy-to-miss downside of pushing AI this hard: "AI can help you break out of your own assumptions, but you might not be willing to jump."
+Once you separate reversible from irreversible, is everything smooth sailing? Honestly, the part that trips people up usually comes right after.
 
-He shared a recent experience of his own. His short-form video workflow originally allowed videos up to 90 seconds, yet during his daily reviews with AI, the model kept telling him to cap them at 30 to 60 seconds for better retention. He couldn't get past it. He felt 90 seconds was already short enough and wondered how he could possibly fit everything in if he cut it further, so he ignored the advice for days.
+One reader pointed out a very human blind spot you run straight into when you use AI in this bold, half-delusional way: "AI can think outside your box for you, even when you aren't willing to step out of it yourself."
 
-One night, he finally decided to try it. Once he changed the cap, the way the AI handled his videos changed too. It started hunting down repetition and checking whether any second was wasted. The videos he published afterward performed much better than before.
+He shared what had happened to him just a few days earlier. His short-video workflow originally allowed videos up to 90 seconds. Before this, he reviewed his performance with AI every day, and every single time, the AI advised him to cut the cap down to 30 to 60 seconds for better viewer retention.
 
-His takeaway was spot on: in his view, this is the biggest bottleneck of the whole approach. Giving bold instructions doesn't mean you're ready to accept suggestions or results that clash with what you already believe. AI can keep throwing out ideas you'd never think of on your own, yet you still need enough experience or nerve to let an idea that feels impossible actually run once.
+He couldn't get past it mentally. Ninety seconds already felt short enough; if he cut it down even further, how could he possibly finish saying what he needed to say? He left the cap alone for days, until one night he finally figured, fine, let's give it a shot.
 
-When he shared that, my reply was: "I just go straight to sleep. Can't be scared if I don't look."
+The moment he changed the limit, the way the AI handled the videos changed too. It started aggressively trimming repetition and checking whether a single second was wasted. The videos he posted that night and the next day pulled in much better numbers than before.
 
-## Where This Approach Ends
+His takeaway was blunt: he sees this as the biggest bottleneck in the whole approach. Daring to give bold instructions is one thing; accepting advice or results that go past what you currently believe is something else entirely. AI can keep proposing moves you wouldn't have thought of, yet when an idea sitting in front of you makes you think "no way that works," you still need enough experience or nerve to let it run for real once.
 
-To be clear, when I wrote "Does this count as delusional prompting?", I asked it as a question, not a verdict. There is no data proving this works better than writing detailed prompts, and it isn't a tested method.
+That is the price of letting go. After reading his story, all I replied was: "I just go straight to sleep Can't be scared if I don't look."
 
-What I pair it with is delegating reversible work, requiring reasoning, leaving room to overturn the call, and scheduling a check a few days later to see if anything broke. That's just how I currently do it, not a proven explanation for why it works.
+## A few caveats
 
-Next time AI drops a pile of options on you and stalls you out, try it this way: tell it to sort out what's reversible, authorize it to act on the reversible ones with its reasoning attached, schedule a follow-up check in a few days, and step back in to overturn it if anything goes wrong.
+Let me put this plainly before wrapping up: when I originally wrote "Does this count as delusional prompting?", I wrote it as an open question and didn't treat it as a settled conclusion. This isn't a proven method, and I don't have data showing that talking to AI like this beats writing detailed prompts.
+
+What I actually pair it with is authorizing only reversible tasks, requiring reasons attached, leaving room to overturn decisions, and scheduling a check a few days later to measure whether anything broke. That combination is simply how I prefer to work right now.
+
+Next time AI stalls out and hands you a long list of questions, have it sort out which ones can be undone first. Authorize it to handle the reversible ones on its own with its reasons attached, set a schedule to check back in a few days, and if anything goes wrong, come back and settle the score then.
 
 <!--
-Source mapping for quotes and numbers:
-- "Go ahead and do it. You know what I want.": 2026-12-06 14:23 post
+Source mapping for verbatim quotes and numbers:
+- "Go ahead and run with it. You know what I want.": 2026-12-06 14:23 post
 - "And the result actually matched what I wanted.": 2026-12-06 14:23 post
 - "Does this count as delusional prompting?": 2026-12-06 14:23 post
-- "Telepathy Era": 2026-12-09 11:52 comment
-- "You know what I want. Just go do it, decide everything yourself, and if there's a problem, I'll come back and settle the score with you.": 2026-12-09 11:52 comment
-- "really gone from vibe coding to delusional coding": 2026-12-09 20:12 post
-- "or maybe manifestation coding (?)": 2026-12-09 20:12 post
-- "Figure out for yourself what's reversible and what isn't. For anything reversible, use your own judgment. You have my permission to just do it and attach your reasoning. If I want to overturn it, I'll come back to you.": 2026-12-08 06:55 post
-- "Once you're done, set up a schedule to come back in X days and measure whether anything went wrong in the meantime.": 2026-12-08 06:55 post
+- "psychic era": 2026-12-09 11:52 comment
+- "You know what I want, just go do it, decide everything yourself, and if anything goes wrong I'll come back and settle the score with you": 2026-12-09 11:52 comment
+- "gone all the way from vibe coding to delusional coding": 2026-12-09 20:12 post
+- "or maybe call it manifestation coding (?": 2026-12-09 20:12 post
+- "Figure out on your own which ones are reversible and which ones are irreversible. For the reversible ones, use your own judgment, I authorize you to just do them and attach your reasons. If I want to overturn anything, I'll come back to you.": 2026-12-08 06:55 post
+- "Once you're done, set up a schedule for me to come back and measure in X days to see if anything broke during this period.": 2026-12-08 06:55 post
 - "You know what I want": 2026-12-06 14:23 post, 2026-12-09 11:52 comment
 - "let the kid (the model) who has grown up and gotten smart run free": 2026-12-08 06:55 post
-- "AI can help you break out of your own assumptions, but you might not be willing to jump": 2026-12-09 21:41 comment (quoting a reader's view)
+- "AI can think outside your box for you, even when you aren't willing to step out of it yourself": 2026-12-09 21:41 comment (quoting a reader's point)
 - Numbers 90 seconds, 30 to 60 seconds: 2026-12-09 21:41 comment (quoting a reader's short-video case)
-- "I just go straight to sleep. Can't be scared if I don't look.": 2026-12-09 21:41 comment
+- "I just go straight to sleep Can't be scared if I don't look": 2026-12-09 21:41 comment
 -->
