@@ -25,7 +25,7 @@ description: 把作者自己做的工具、外掛、流程寫成技術分享長�
 
 ## 派寫手的注意
 
-- 等建置或背景指令用前景執行或 `run_in_background` 等完成通知，不另掛 Monitor 輪詢（多位寫手各自掛 Monitor 會累積大量輪詢）。
+- 等建置或背景指令用前景執行或背景執行（Claude Code 用 `run_in_background`；Codex／agy 用各自的背景執行）等完成通知，不另掛 Monitor 輪詢（多位寫手各自掛 Monitor 會累積大量輪詢）。
 
 - 暫存檔、影格放 `mktemp -d`，不要 `rm` repo 內的東西。
 - 圖片複製與最終 commit 由主對話做（見 content-workflow fan-out 協議）。
