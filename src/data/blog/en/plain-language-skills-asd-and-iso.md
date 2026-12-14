@@ -11,7 +11,7 @@ tags:
   - claude-code
 description: 'A simple asd-ste100 skill I threw together three weeks ago got reshared and picked up three PRs. To make AI speak plain language, pair ASD-STE100 for grammar and vocabulary with ISO 24495 for logic and structure.'
 tldr: 'Want AI to write clearly and speak plain language? Pair two standards: ASD-STE100 for grammar and word choice, and ISO 24495 for logic and structure. Start with a single line in your AI instructions, and only enable the full tool if it stops following the rule in longer chats.'
-seoTitle: 'Make AI Speak Plainly: Use ASD-STE100 and ISO 24495 Rules'
+seoTitle: 'What Is ASD-STE100? Use It and ISO 24495 to Make AI Write Plainly'
 ---
 
 I woke up to an inbox full of GitHub notification emails from an issue thread. When I clicked through, I realized a small skill I had thrown together three weeks ago was being shared around by overseas developers—and it had even racked up three PRs.
