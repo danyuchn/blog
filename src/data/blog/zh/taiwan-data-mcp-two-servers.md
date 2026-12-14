@@ -12,7 +12,7 @@ tags:
   - claude-code
 description: '用 AI 查台灣法規、公司統編或補班日，最怕它一本正經胡說八道。這篇實測兩款串接台灣官方資料的工具：一款專查司法院判決書與法規原文，另一款整合 52,960 筆政府開放資料與 37 個台灣日常查詢，教你按工作場景挑對工具。'
 tldr: '想讓 AI 直接查台灣法規或政府資料，這篇實測兩款工具：mcp-taiwan-legal-db 專查判決書與法條，Twinkle Hub 則包辦 52,960 筆政府資料與 37 個日常查詢（如統編查公司、查工作日）。日常辦公首推先用後者。'
-seoTitle: 'mcp-taiwan-legal-db 實測：查台灣判決書與法規'
+seoTitle: 'taiwan-legal-db 是什麼？mcp-taiwan-legal-db 怎麼裝、怎麼查台灣判決書'
 hideFromHome: true
 ---
 
@@ -25,6 +25,8 @@ hideFromHome: true
 在 AI 工具裡，這種外掛管道叫做 **MCP（Model Context Protocol，你可以把它想成 AI 的專用轉接頭，裝上去之後，AI 就能直接連進外部資料庫即時查資料，而不是靠記憶瞎猜）**。
 
 最近兩週我實測了兩款專門串接台灣公開資料的 MCP 工具：一款專精於**台灣法律判決與法規**，另一款則一口氣包辦了**政府開放資料與 37 個台灣辦公日常小工具**。對於法務、合規、顧問、政府機關，或任何每天要處理台灣在地行政與商業查核的工作者來說，這兩款工具能直接把「開五個政府網站慢慢翻」變成「在對話框裡一句話查完」。
+
+想直接找 **taiwan-legal-db**：專案是 [mcp-taiwan-legal-db（GitHub）](https://github.com/lawchat-oss/mcp-taiwan-legal-db)，安裝步驟在文末「安裝 mcp-taiwan-legal-db」。
 
 ---
 

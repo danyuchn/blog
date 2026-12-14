@@ -9,10 +9,17 @@ tags:
   - ai-tools
   - obsidian
 description: 'These two tools get compared a lot, but they solve fundamentally different problems. From a Claude Agent automation perspective, the difference is even clearer — one is a local knowledge base your Agent reads and writes directly, the other''s API stops at "managing the Notebook itself."'
+seoTitle: 'NotebookLM vs Obsidian for AI Agents: Which Can Your Agent Actually Use?'
 tldr: 'Unsure whether to pick Obsidian or NotebookLM? They actually complement each other: use Obsidian for daily notes that your AI assistant can freely read and update on your computer, and export specific papers or reports to NotebookLM when you need Q&A with exact source citations.'
 ---
 
 Obsidian and NotebookLM get compared often, but most comparisons focus on "which one has better AI." Looking at it through "can Claude Agent automate operations on it" reveals a much cleaner distinction.
+
+| | Obsidian | NotebookLM |
+|---|---|---|
+| Agent read/write | Directly through plain `.md` files on your machine, no API needed; mature MCP support | Enterprise API only manages the Notebook (create, read, delete) and cannot trigger AI queries; the free tier has no official API |
+| What the AI answers from | Whatever you point your Agent at | Only the source documents you uploaded |
+| Best for | A long-term personal knowledge base your Agent keeps updating | Deep Q&A over a fixed document set, with citations back to the source |
 
 ## Obsidian: Agent-Friendly by Default
 

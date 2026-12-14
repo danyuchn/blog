@@ -12,7 +12,7 @@ tags:
   - claude-code
 description: 'Two MCP servers wrapping Taiwan''s public data sources—one focused on court judgments and statutes, the other aggregating 52,960 government open datasets plus 37 local utility tools. They turn out to be complementary; I now run both.'
 tldr: 'Want AI to look up Taiwan laws or government data directly? This review compares two tools: mcp-taiwan-legal-db for court rulings and regulations, and Twinkle Hub for 52,960 government datasets plus 37 daily utilities like company tax ID and workday checks—start with Twinkle Hub for everyday work.'
-seoTitle: 'mcp-taiwan-legal-db: Search Taiwan Law and Court Rulings'
+seoTitle: 'taiwan-legal-db (mcp-taiwan-legal-db): Search Taiwan Court Rulings and Laws With AI'
 ---
 
 Spent the last two weeks evaluating two MCP servers that wrap Taiwan's public data. The trigger was needing "official source" demo material for the L2 course, plus checking whether either is good enough to hand to L3 adoption clients in legal, compliance, or government settings.

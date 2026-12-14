@@ -11,7 +11,7 @@ tags:
   - ai-economics
 description: 'Claude Code pricing explained: what Pro, Max 5x and Max 20x cost, how much usage each subscription really gets, and when the pay-as-you-go API is cheaper. Prices come from Anthropic''s official pages; the usage judgment comes from running Claude Code every day.'
 tldr: 'Unsure whether to buy the $20 Pro, $100 Max, or $200 Max Claude plan? Real-world testing points to the $100 plan for daily work, as the $200 tier only doubles weekly limits while human review becomes the bottleneck; use pay-as-you-go for occasional heavy tasks.'
-seoTitle: 'Claude Code Pricing and Plans: Pro vs Max 5x vs Max 20x vs API'
+seoTitle: 'Claude Code Max 5x vs Pro: Which Plan Is Worth Buying?'
 hideFromHome: true
 ---
 
