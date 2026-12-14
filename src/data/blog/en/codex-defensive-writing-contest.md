@@ -2,6 +2,7 @@
 author: Dustin Yuchen Teng
 pubDatetime: 2026-10-23T01:03:00Z
 title: The Inaugural Codex Defensive Writing Contest
+seoTitle: 'Codex Defensive Writing: Why GPT Hedges Everything and How to Use It as a Reviewer'
 slug: en/codex-defensive-writing-contest
 featured: false
 draft: false
