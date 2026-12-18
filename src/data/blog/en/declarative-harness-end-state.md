@@ -1,6 +1,6 @@
 ---
 author: Dustin Yuchen Teng
-pubDatetime: 2026-12-17T04:00:00Z
+pubDatetime: 2026-12-18T00:10:00Z
 title: I Tweaked My AI’s Email Rules at Least a Hundred Times. Then I Cut Them Down to One Sentence.
 slug: en/declarative-harness-end-state
 featured: false

@@ -1,6 +1,7 @@
 ---
 author: Dustin Yuchen Teng
 pubDatetime: 2026-12-04T02:00:00Z
+modDatetime: 2026-12-18T00:10:00Z
 title: I Managed 6 AI Agents on My Own and Lost 5 kg in Two Weeks. Then I Figured Out When They Could Stop Asking Me
 slug: en/one-way-door-two-way-door-ai
 featured: false
@@ -26,7 +27,7 @@ Go take a look. All those times you jumped in halfway through a job to make a de
 
 ## If you get it wrong, can you go back?
 
-In August, I came across an idea from Jeff Bezos called one-way doors and two-way doors. It changed a lot about how I think and make decisions.
+In August 2026, I came across an idea from Jeff Bezos called one-way doors and two-way doors. It changed a lot about how I think and make decisions.
 
 Walk through a **one-way door** and there's no going back. The decision is irreversible, so think it through first.
 
@@ -44,7 +45,7 @@ It wasn't until October that I realized I could just ask the AI to go through ou
 
 ## Have AI dig up every decision you stepped in to make
 
-On December 12, I [wrote about this on Threads](https://www.threads.com/@dustin_gmat/post/Dg14qmNGHMP). You can try it with your own chat history.
+On December 12, 2026, I [wrote about this on Threads](https://www.threads.com/@dustin_gmat/post/Dg14qmNGHMP). You can try it with your own chat history.
 
 **Step one. Ask the AI to go through your chat history and list every instruction you've given it and every decision you've stepped in to make while it was working.**
 
@@ -98,11 +99,11 @@ This skill gives the AI the guts to help me prune my decision tree. I call him B
 
 The third is Bezos's “One-Way Doors / Two-Way Doors.”
 
-## By December, I was practicing setting bigger goals
+## By December 2026, I was practicing setting bigger goals
 
-[In mid-December, I took a look back at what I'd learned over the past few months](https://www.threads.com/@dustin_gmat/post/Dg1_F-ImBGE). Back in July, I was still learning how to set up a ton of automated checks to enforce some of the rules I'd been relying on written instructions alone to get the AI to follow. I was also learning not to take the AI's work at face value.
+[In mid-December 2026, I took a look back at what I'd learned over the past few months](https://www.threads.com/@dustin_gmat/post/Dg1_F-ImBGE). Back in July 2026, I was still learning how to set up a ton of automated checks to enforce some of the rules I'd been relying on written instructions alone to get the AI to follow. I was also learning not to take the AI's work at face value.
 
-By December, I was learning how to get bolder with my goals and let the results I wanted and the tests drive development. As long as I can spell out how I'll check the finished work, I can skip the whole business of micromanaging the AI in between.
+By December 2026, I was learning how to get bolder with my goals and let the results I wanted and the tests drive development. As long as I can spell out how I'll check the finished work, I can skip the whole business of micromanaging the AI in between.
 
 Some people say that if you use AI agents long enough, you stop getting better at things. You actually get worse. I don't know, man. I feel like I've had some pretty big new realizations every single month. Everything I've talked about here sounds like it's about managing AI, but it's pretty damn useful in your own life, too.
 

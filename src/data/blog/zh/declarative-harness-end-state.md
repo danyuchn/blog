@@ -1,6 +1,6 @@
 ---
 author: Dustin Yuchen Teng
-pubDatetime: 2026-12-17T04:00:00Z
+pubDatetime: 2026-12-18T00:10:00Z
 title: 調了不下一百次的回信規則，最後我刪到只剩一句
 slug: zh/declarative-harness-end-state
 featured: false
