@@ -12,6 +12,7 @@
 | 選 tag / 新增 tag | `.claude/specs/tags.md`（白名單，CI 強制） |
 | 新文章起手 | 複製 `.claude/templates/article.md` |
 | 原創技術分享文（自己做的工具／流程的痛點、實測、提示詞、附錄） | `.claude/specs/tech-share-post-spec.md`＋`.claude/skills/tech-share-post/SKILL.md` |
+| 課後回顧文（備課做法＋課上帶學員做的方法） | `.claude/specs/class-review-post-spec.md` |
 | 寫稿、併入既有文章（整篇重寫）、拼接審查（agy 寫、主對話驗） | `.claude/templates/fanout-writer-prompt.md`（Prompt A／B／C＋驗收 checklist） |
 | 每週週報全流程 | `.claude/checklists/weekly-roundup.md` |
 | 機器驗證 | `npm run check:content`（CI blocking；錯誤訊息會指回對應 spec） |

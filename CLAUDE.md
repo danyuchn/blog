@@ -23,7 +23,7 @@ Required frontmatter（validator 要求顯式寫出）: `author`, `pubDatetime`,
 **從素材寫一篇新文章**：主對話不寫初稿，備料加 brief 交 `ext-run --kind write`，收回只驗事實與 spec，做法見 `~/.claude/skills/subagent-dispatch/references/write-brief.md`；批次改稿、併入、翻譯走 `.claude/templates/fanout-writer-prompt.md`。
 
 **動筆前先讀 `.claude/specs/article-spec.md`**（frontmatter、內文/圖片/embed 慣例、寫作原則）；新文章從 `.claude/templates/article.md` 起手，tags 限 `.claude/specs/tags.md` 白名單。
-原創技術分享文另讀 `.claude/specs/tech-share-post-spec.md`（流程走 `tech-share-post` skill）；評測別人的模型或工具另讀 `.claude/specs/review-post-spec.md`。
+原創技術分享文另讀 `.claude/specs/tech-share-post-spec.md`（流程走 `tech-share-post` skill）；評測別人的模型或工具另讀 `.claude/specs/review-post-spec.md`。上完一場課寫備課與課上方法的回顧文另讀 `.claude/specs/class-review-post-spec.md`。
 
 **pubDatetime：** 用已過去的 UTC 時間，例如 `T04:00:00Z`。
 
