@@ -1,6 +1,6 @@
 ---
 author: Dustin Yuchen Teng
-pubDatetime: 2026-12-24T04:00:00Z
+pubDatetime: 2026-12-25T03:10:00Z
 title: 教同事用 AI agent 的第一堂課：講解壓在十分鐘內，剩下的全部跑實作
 slug: zh/teach-coworkers-agent-first-class
 featured: false
