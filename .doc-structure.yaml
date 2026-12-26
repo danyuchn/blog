@@ -17,6 +17,6 @@ exempt:
   # orphans / duplicates / refs: published posts, pages and fixtures are content or test data, not linked docs; duplicated and quoted paths are by design
   orphans: ["src/data/blog/**", "src/pages/**", "scripts/fixtures/**"]
   duplicates: ["src/data/blog/**", ".codex/**", "scripts/fixtures/**"]
-  refs: ["src/data/blog/**", ".claude/specs/**", ".claude/templates/**"]
+  refs: ["src/data/blog/**", ".claude/specs/**", ".claude/templates/**", ".codex/specs/**", ".codex/templates/**"]   # .codex copies mirror .claude
   paths: ["scripts/classified_posts.json"]   # gitignored runtime output of scripts/classify_posts.py
 checks: {orphans: true, dangling: warn, duplicates: true}
