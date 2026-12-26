@@ -39,6 +39,10 @@ GitHub Actions (`.github/workflows/deploy.yml`) auto-deploys on push to `main`. 
 
 **發布後要宣傳**：新文章上線當天發社群宣傳（圖卡、UTM、連結放第一則留言），流程與規則只在 `social-promo` skill（`~/.claude/skills/social-promo/`）。
 
+## 報告與草稿放哪
+
+本 repo 是公開的。`out/` 不進 git，只放用完即丟的報告與原始數據；要留的結論寫進知識庫主檔。未發布的草稿放本機 `feature/*` 分支、不推送，發布時才合併。
+
 ## API Key Management
 
 憑證放 `~/.credentials/<project>/`（全域慣例）。本 repo 的 `.env` 為 gitignored 的執行期副本，不是存放位置。

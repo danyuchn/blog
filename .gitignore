@@ -42,3 +42,9 @@ lychee/
 
 # OG image disk cache
 .cache/
+
+# dispatch reports, raw data and review drafts: this repo is public, so they stay local
+/out/
+
+# git worktrees of parallel sessions
+/.claude/worktrees/
