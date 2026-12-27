@@ -60,6 +60,8 @@ Or even simpler, just give it this prompt:
 
 That's honestly plenty.
 
+I later ran this for six rounds and made a video about it (in Chinese): [Six rounds of cutting AI rules, with fewer than one in ten added back](https://youtu.be/3VLXjgLDAfM).
+
 ## Anthropic Staff Doing the Exact Same Thing
 
 It's hilarious—I'm a full-on prophet.
