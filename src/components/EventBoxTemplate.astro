@@ -13,7 +13,7 @@ const { lang, insert = false } = Astro.props;
 {/* Cloned into the post end by client JS while an event is open. */}
 {
   lang === "zh" && (
-    <template data-event-box-template data-event-insert={insert}>
+    <template data-event-box-template data-event-insert={insert || undefined}>
       <section
         class="post-end-newsletter mt-10 border border-border p-6 sm:p-8"
         data-pagefind-ignore
