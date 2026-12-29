@@ -34,7 +34,10 @@ const date = datetime.format("D MMM, YYYY"); // e.g., '22 Mar, 2025'
 ---
 
 <div
-  class:list={["flex items-baseline gap-x-2 opacity-80 tabular-nums", className]}
+  class:list={[
+    "flex items-baseline gap-x-2 tabular-nums opacity-80",
+    className,
+  ]}
 >
   {
     isModified && (

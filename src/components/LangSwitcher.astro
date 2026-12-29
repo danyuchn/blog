@@ -61,7 +61,9 @@
 
     document.querySelectorAll<HTMLElement>("[data-tag-lang]").forEach(el => {
       el.style.display =
-        el.dataset.tagLang === lang || el.dataset.tagLang === "both" ? "" : "none";
+        el.dataset.tagLang === lang || el.dataset.tagLang === "both"
+          ? ""
+          : "none";
     });
   }
 

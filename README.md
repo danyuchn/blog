@@ -29,6 +29,7 @@ npm run preview
 
 Create a `.md` file under `src/data/blog/en/` or `src/data/blog/zh/`. Start from the template at `.claude/templates/article.md`; the full authoring spec lives in `.claude/specs/article-spec.md`, and tags must come from the allowlist in `.claude/specs/tags.md` (enforced by `npm run check:content` in CI):
 
+<!-- prettier-ignore -->
 ```markdown
 ---
 author: Dustin Yuchen Teng

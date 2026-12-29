@@ -29,8 +29,14 @@ const label = displayTag(tag || tagName, lang);
 const otherPage = Math.min(page.currentPage, Math.max(1, otherPageCount));
 const zhPage = lang === "zh" ? page.currentPage : otherPage;
 const enPage = lang === "en" ? page.currentPage : otherPage;
-const zhHref = other === "zh" && otherCount === 0 ? tagsPath("zh") : tagPagePath("zh", tag, zhPage);
-const enHref = other === "en" && otherCount === 0 ? tagsPath("en") : tagPagePath("en", tag, enPage);
+const zhHref =
+  other === "zh" && otherCount === 0
+    ? tagsPath("zh")
+    : tagPagePath("zh", tag, zhPage);
+const enHref =
+  other === "en" && otherCount === 0
+    ? tagsPath("en")
+    : tagPagePath("en", tag, enPage);
 const langAltPath =
   otherCount === 0 ? tagsPath(other) : tagPagePath(other, tag, otherPage);
 ---

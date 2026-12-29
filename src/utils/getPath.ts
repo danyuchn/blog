@@ -29,9 +29,10 @@ export function getPath(
   const slug = blogId.length > 0 ? blogId.slice(-1) : blogId;
 
   // If not inside the sub-dir, simply return the file path
-  const raw = !pathSegments || pathSegments.length < 1
-    ? [basePath, slug].join("/")
-    : [basePath, ...pathSegments, slug].join("/");
+  const raw =
+    !pathSegments || pathSegments.length < 1
+      ? [basePath, slug].join("/")
+      : [basePath, ...pathSegments, slug].join("/");
 
   return includeBase ? withBase(raw) : raw;
 }

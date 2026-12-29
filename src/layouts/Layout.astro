@@ -186,6 +186,8 @@ const structuredData = {
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
+        // gtag.js only accepts the arguments object, not a rest array.
+        // eslint-disable-next-line prefer-rest-params
         dataLayer.push(arguments);
       }
       gtag("js", new Date());

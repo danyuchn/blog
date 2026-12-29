@@ -13,10 +13,10 @@ const ROOT = "src/data/blog";
 
 if (!existsSync(LIST)) {
   if (process.env.CI) {
-    console.log(`check:private skipped in CI (no denylist at ${LIST})`);
+    process.stdout.write(`check:private skipped in CI (no denylist at ${LIST})\n`);
     process.exit(0);
   }
-  console.error(`check:private FAILED: denylist not found at ${LIST}`);
+  process.stderr.write(`check:private FAILED: denylist not found at ${LIST}\n`);
   process.exit(1);
 }
 
@@ -41,8 +41,8 @@ for (const lang of readdirSync(ROOT, { withFileTypes: true }).filter(d => d.isDi
 }
 
 if (hits.length) {
-  console.error(`check:private — ${hits.length} hit(s); replace names with role descriptions:`);
-  hits.forEach(h => console.error("  " + h));
+  process.stderr.write(`check:private — ${hits.length} hit(s); replace names with role descriptions:\n`);
+  hits.forEach(h => process.stderr.write(`  ${h}\n`));
   process.exit(1);
 }
-console.log(`check:private — ${patterns.length} patterns, 0 hits`);
+process.stdout.write(`check:private — ${patterns.length} patterns, 0 hits\n`);

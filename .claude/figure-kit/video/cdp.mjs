@@ -3,7 +3,7 @@
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 const [,, url, outdir, prof, dur, fps, port = '9333'] = process.argv;
-if (!url || !outdir || !prof || !dur || !fps) { console.error('usage: node cdp.mjs <url> <frames-dir> <profile-dir> <seconds> <fps> [port]'); process.exit(1); }
+if (!url || !outdir || !prof || !dur || !fps) { process.stderr.write('usage: node cdp.mjs <url> <frames-dir> <profile-dir> <seconds> <fps> [port]\n'); process.exit(1); }
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const chrome = spawn(CHROME,
  ['--headless=new', `--remote-debugging-port=${port}`, '--hide-scrollbars', '--window-size=1280,720', `--user-data-dir=${prof}`, 'about:blank'], { stdio: 'ignore' });
@@ -31,4 +31,4 @@ for (let i = 0; i < n; i++) {
   const r = await call('Page.captureScreenshot', { format: 'png' });
   fs.writeFileSync(`${outdir}/f${String(i).padStart(4, '0')}.png`, Buffer.from(r.result.data, 'base64'));
 }
-ws.close(); chrome.kill(); console.log('frames', n);
+ws.close(); chrome.kill(); process.stdout.write(`frames ${n}\n`);

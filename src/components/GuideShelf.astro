@@ -56,7 +56,10 @@ const cards = GUIDES.flatMap(guide => {
   cards.length > 0 && (
     <section
       id="guides"
-      class:list={[variant === "compact" ? "pt-6 pb-6" : "pt-8 pb-8", className]}
+      class:list={[
+        variant === "compact" ? "pt-6 pb-6" : "pt-8 pb-8",
+        className,
+      ]}
     >
       {showKicker && (
         <div

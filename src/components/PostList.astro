@@ -33,13 +33,22 @@ const enPage = lang === "en" ? page.currentPage : otherPage;
   language={lang}
   siteLang={lang}
   langAlt={withBase(postsPath(other, otherPage))}
-  alternates={hreflangAlternates(postsPath("zh", zhPage), postsPath("en", enPage))}
+  alternates={hreflangAlternates(
+    postsPath("zh", zhPage),
+    postsPath("en", enPage)
+  )}
 >
   <Header />
   <Main pageTitle={t("posts.title", lang)} pageDesc={t("posts.desc", lang)}>
-    {page.currentPage === 1 && (
-      <GuideShelf lang={lang} variant="compact" class="mb-6 border-b border-border pt-0" />
-    )}
+    {
+      page.currentPage === 1 && (
+        <GuideShelf
+          lang={lang}
+          variant="compact"
+          class="mb-6 border-b border-border pt-0"
+        />
+      )
+    }
     <ul>
       {page.data.map(data => <Card {...data} />)}
     </ul>

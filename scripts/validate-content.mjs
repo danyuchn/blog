@@ -208,9 +208,9 @@ for (const [key, body] of Object.entries(bodies)) {
 }
 
 // --- report ---
-for (const e of errors) console.error(`ERROR   ${e}`);
+for (const e of errors) process.stderr.write(`ERROR   ${e}\n`);
 const shownWarnings = warnings.slice(0, 20);
-for (const w of shownWarnings) console.warn(`warning ${w}`);
-if (warnings.length > shownWarnings.length) console.warn(`warning …and ${warnings.length - shownWarnings.length} more warnings`);
-console.log(`\ncheck:content — ${files.zh.length + files.en.length} posts, ${errors.length} error(s), ${warnings.length} warning(s)`);
+for (const w of shownWarnings) process.stderr.write(`warning ${w}\n`);
+if (warnings.length > shownWarnings.length) process.stderr.write(`warning …and ${warnings.length - shownWarnings.length} more warnings\n`);
+process.stdout.write(`\ncheck:content — ${files.zh.length + files.en.length} posts, ${errors.length} error(s), ${warnings.length} warning(s)\n`);
 if (errors.length > 0) process.exit(1);

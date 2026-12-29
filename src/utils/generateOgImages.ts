@@ -18,7 +18,10 @@ const CACHE_DIR = path.resolve(process.cwd(), ".cache/og-images");
 function fileHash(relPath: string): string {
   const fullPath = path.resolve(process.cwd(), relPath);
   return existsSync(fullPath)
-    ? createHash("sha256").update(readFileSync(fullPath)).digest("hex").slice(0, 12)
+    ? createHash("sha256")
+        .update(readFileSync(fullPath))
+        .digest("hex")
+        .slice(0, 12)
     : "missing";
 }
 

@@ -17,7 +17,9 @@ const label = displayTag(tag, lang);
 const hasPage = (await listedTagSet(lang)).has(tag);
 const cls = [
   "inline-block border border-foreground/40 tracking-wide",
-  { "hover:border-accent hover:text-accent focus-visible:text-accent": hasPage },
+  {
+    "hover:border-accent hover:text-accent focus-visible:text-accent": hasPage,
+  },
   { "px-2 py-0.5 text-xs": size === "sm" },
   { "px-2.5 py-1 text-sm": size === "lg" },
 ];
@@ -26,7 +28,11 @@ const cls = [
 <li>
   {
     hasPage ? (
-      <a href={withBase(tagPagePath(lang, tag))} transition:name={tag} class:list={cls}>
+      <a
+        href={withBase(tagPagePath(lang, tag))}
+        transition:name={tag}
+        class:list={cls}
+      >
         {label}
       </a>
     ) : (
