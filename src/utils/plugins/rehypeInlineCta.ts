@@ -8,9 +8,29 @@ const TARGET = {
   en: { base: "https://agentcrew.cc/l3/solo", campaign: "blog_funnel_fix" },
 } as const;
 
-/** Insert one lightweight CTA line right before the first H2 of every post. */
+/**
+ * Index in root.children that the CTA goes before: the middle H2
+ * (index floor(count / 2)). Posts without H2 use the middle top-level
+ * paragraph, and get no CTA (-1) with fewer than 4 paragraphs.
+ */
+function midArticleIndex(tree: Root): number {
+  const indexesOf = (tag: string) =>
+    tree.children.flatMap((n, i) =>
+      n.type === "element" && n.tagName === tag ? [i] : []
+    );
+  const h2 = indexesOf("h2");
+  if (h2.length) return h2[Math.floor(h2.length / 2)];
+  const paragraphs = indexesOf("p");
+  if (paragraphs.length < 4) return -1;
+  return paragraphs[Math.floor(paragraphs.length / 2)];
+}
+
+/** Insert one lightweight CTA line in the middle of every post. */
 export default function rehypeInlineCta() {
-  return (tree: Root, file: { data: { astro?: { frontmatter?: { slug?: string } } } }) => {
+  return (
+    tree: Root,
+    file: { data: { astro?: { frontmatter?: { slug?: string } } } }
+  ) => {
     const slug = file.data.astro?.frontmatter?.slug;
     if (!slug) return;
     const lang = slug.startsWith("en/") ? "en" : "zh";
@@ -21,9 +41,7 @@ export default function rehypeInlineCta() {
       utm_campaign: target.campaign,
       utm_content: slug.replace(/^(zh|en)\//, ""),
     });
-    const idx = tree.children.findIndex(
-      n => n.type === "element" && (n as Element).tagName === "h2"
-    );
+    const idx = midArticleIndex(tree);
     if (idx === -1) return;
 
     const properties: Record<string, string | string[]> = {

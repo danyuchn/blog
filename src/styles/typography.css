@@ -136,7 +136,7 @@
   }
 }
 
-/* Lightweight inline CTA injected before the first H2 (rehypeInlineCta) */
+/* Lightweight inline CTA injected mid-article (rehypeInlineCta) */
 .post-inline-cta {
   border-left: 3px solid var(--accent);
   padding-left: 0.75rem;

@@ -446,6 +446,7 @@ const relatedPosts = (() => {
     isFormPreview,
     submitNewsletter,
     fetchBannerEvent,
+    type BannerEvent,
   } from "@/utils/newsletterClient";
 
   const currentPostSlug = () =>
@@ -529,6 +530,38 @@ const relatedPosts = (() => {
       });
   }
 
+  /* Swap the post-end newsletter box for the event the agentcrew.cc site banner
+     is promoting. A reader who already started on the form keeps it. */
+  function showEventBox(
+    box: HTMLElement,
+    event: BannerEvent,
+    postSlug: string
+  ) {
+    const template = box.parentElement?.querySelector<HTMLTemplateElement>(
+      "template[data-event-box-template]"
+    );
+    if (!template || !box.isConnected) return;
+    const email = box.querySelector<HTMLInputElement>('input[type="email"]');
+    // No email input left means the success message is showing.
+    if (!email || email.value || box.contains(document.activeElement)) return;
+
+    const eventBox = template.content.firstElementChild?.cloneNode(true);
+    if (!(eventBox instanceof HTMLElement)) return;
+    const text = eventBox.querySelector<HTMLElement>("[data-event-text]");
+    const link = eventBox.querySelector<HTMLAnchorElement>("[data-event-link]");
+    if (!text || !link) return;
+
+    const url = new URL(event.href, location.origin);
+    url.searchParams.set("utm_source", "blog");
+    url.searchParams.set("utm_medium", "post_end");
+    url.searchParams.set("utm_campaign", "event");
+    url.searchParams.set("utm_content", postSlug.replace(/^zh\//, ""));
+    text.textContent = `${event.dateLabel} ${event.title}`;
+    link.href = url.toString();
+    link.textContent = `${event.cta} →`;
+    box.replaceWith(eventBox);
+  }
+
   function initNewsletterBox() {
     const onBrand = isBrandHost();
     const preview = isFormPreview();
@@ -548,6 +581,11 @@ const relatedPosts = (() => {
           "[data-newsletter-fallback]"
         );
         if (!form) return;
+
+        // Resolves to null off the brand host or with no open event.
+        fetchBannerEvent().then(event => {
+          if (event) showEventBox(box, event, postSlug);
+        });
 
         if ("IntersectionObserver" in window) {
           const observer = new IntersectionObserver(
@@ -639,48 +677,10 @@ const relatedPosts = (() => {
       });
   }
 
-  /* The post-end box stays the newsletter, so the inline line (zh only) shows
-     the event the agentcrew.cc site banner is promoting. With no open event,
-     off the brand host, or when /api/banner fails, it stays the newsletter. */
-  async function initInlineCta() {
-    const blocks = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-inline-newsletter]")
-    ).filter(b => b.dataset.upgraded !== "1" && !b.dataset.inlineEvent);
-    if (!blocks.length) return;
-    // Claim the blocks before awaiting: the top-level call and astro:page-load
-    // both run on first load, and the second call must skip them.
-    blocks.forEach(b => (b.dataset.inlineEvent = "pending"));
-    const event = await fetchBannerEvent();
-    const url = event ? new URL(event.href, location.origin) : null;
-    if (event && url && url.origin === location.origin) {
-      const slug = currentPostSlug().replace(/^(zh|en)\//, "");
-      url.searchParams.set("utm_source", "blog");
-      url.searchParams.set("utm_medium", "post_inline");
-      url.searchParams.set("utm_campaign", "event");
-      url.searchParams.set("utm_content", slug);
-      blocks.forEach(block => {
-        block.dataset.inlineEvent = "1";
-        block.removeAttribute("data-inline-newsletter");
-        const lead = document.createElement("span");
-        lead.className = "newsletter-lead";
-        lead.textContent = `近期活動：${event.dateLabel} ${event.title}　`;
-        const link = document.createElement("a");
-        link.href = url.toString();
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = `${event.cta} →`;
-        block.replaceChildren(lead, link);
-      });
-    } else {
-      blocks.forEach(b => delete b.dataset.inlineEvent);
-    }
-    upgradeInlineNewsletter();
-  }
-
-  initInlineCta();
+  upgradeInlineNewsletter();
   initNewsletterBox();
   document.addEventListener("astro:page-load", () => {
-    initInlineCta();
+    upgradeInlineNewsletter();
     initNewsletterBox();
   });
 
@@ -700,8 +700,8 @@ const relatedPosts = (() => {
     let ctaLocation: string | undefined;
     if (link.closest("[data-cta-location='post_end']")) {
       ctaLocation = "post_end";
-    } else if (link.closest("[data-inline-event]")) {
-      ctaLocation = "post_inline_event";
+    } else if (link.closest("[data-event-box]")) {
+      ctaLocation = "post_end_event";
     } else if (link.closest(".post-inline-cta")) {
       ctaLocation = "post_inline";
     }
