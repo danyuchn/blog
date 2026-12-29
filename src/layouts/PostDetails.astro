@@ -9,6 +9,7 @@ import EditPost from "@/components/EditPost.astro";
 import ShareLinks from "@/components/ShareLinks.astro";
 import DiagnosisCta from "@/components/DiagnosisCta.astro";
 import NewsletterBox from "@/components/NewsletterBox.astro";
+import EventBoxTemplate from "@/components/EventBoxTemplate.astro";
 import PostQuestion from "@/components/PostQuestion.astro";
 import AuthorLine from "@/components/AuthorLine.astro";
 import { postActionKind } from "@/data/signatures";
@@ -346,7 +347,10 @@ const relatedPosts = (() => {
       ) : actionKind === "method" ? (
         <NewsletterBox lang={postLang} slug={post.id} />
       ) : actionKind === "teaching" ? (
-        <DiagnosisCta lang={postLang} slug={post.id} deep={isDeep} />
+        <>
+          <EventBoxTemplate lang={postLang} insert />
+          <DiagnosisCta lang={postLang} slug={post.id} deep={isDeep} />
+        </>
       ) : (
         <>
           <NewsletterBox lang={postLang} slug={post.id} />
@@ -530,9 +534,32 @@ const relatedPosts = (() => {
       });
   }
 
-  /* Swap the post-end newsletter box for the event the agentcrew.cc site banner
-     is promoting. A reader who already started on the form keeps it. */
-  function showEventBox(
+  /* The event the agentcrew.cc site banner is promoting, as a post-end box. */
+  function buildEventBox(
+    template: HTMLTemplateElement,
+    event: BannerEvent,
+    postSlug: string
+  ): HTMLElement | null {
+    const eventBox = template.content.firstElementChild?.cloneNode(true);
+    if (!(eventBox instanceof HTMLElement)) return null;
+    const text = eventBox.querySelector<HTMLElement>("[data-event-text]");
+    const link = eventBox.querySelector<HTMLAnchorElement>("[data-event-link]");
+    if (!text || !link) return null;
+
+    const url = new URL(event.href, location.origin);
+    url.searchParams.set("utm_source", "blog");
+    url.searchParams.set("utm_medium", "post_end");
+    url.searchParams.set("utm_campaign", "event");
+    url.searchParams.set("utm_content", postSlug.replace(/^zh\//, ""));
+    text.textContent = `${event.dateLabel} ${event.title}`;
+    link.href = url.toString();
+    link.textContent = `${event.cta} →`;
+    return eventBox;
+  }
+
+  /* The event box takes the newsletter box's place. A reader who already
+     started on the form keeps it. */
+  function swapNewsletterBox(
     box: HTMLElement,
     event: BannerEvent,
     postSlug: string
@@ -544,22 +571,25 @@ const relatedPosts = (() => {
     const email = box.querySelector<HTMLInputElement>('input[type="email"]');
     // No email input left means the success message is showing.
     if (!email || email.value || box.contains(document.activeElement)) return;
+    const eventBox = buildEventBox(template, event, postSlug);
+    if (eventBox) box.replaceWith(eventBox);
+  }
 
-    const eventBox = template.content.firstElementChild?.cloneNode(true);
-    if (!(eventBox instanceof HTMLElement)) return;
-    const text = eventBox.querySelector<HTMLElement>("[data-event-text]");
-    const link = eventBox.querySelector<HTMLAnchorElement>("[data-event-link]");
-    if (!text || !link) return;
-
-    const url = new URL(event.href, location.origin);
-    url.searchParams.set("utm_source", "blog");
-    url.searchParams.set("utm_medium", "post_end");
-    url.searchParams.set("utm_campaign", "event");
-    url.searchParams.set("utm_content", postSlug.replace(/^zh\//, ""));
-    text.textContent = `${event.dateLabel} ${event.title}`;
-    link.href = url.toString();
-    link.textContent = `${event.cta} →`;
-    box.replaceWith(eventBox);
+  /* Posts that end without a newsletter box: add the event box only while an
+     event is open. */
+  function initEventInsert() {
+    document
+      .querySelectorAll<HTMLTemplateElement>("template[data-event-insert]")
+      .forEach(template => {
+        if (template.dataset.bound === "1") return;
+        template.dataset.bound = "1";
+        const postSlug = currentPostSlug();
+        fetchBannerEvent().then(event => {
+          if (!event || !template.isConnected) return;
+          const eventBox = buildEventBox(template, event, postSlug);
+          if (eventBox) template.before(eventBox);
+        });
+      });
   }
 
   function initNewsletterBox() {
@@ -584,7 +614,7 @@ const relatedPosts = (() => {
 
         // Resolves to null off the brand host or with no open event.
         fetchBannerEvent().then(event => {
-          if (event) showEventBox(box, event, postSlug);
+          if (event) swapNewsletterBox(box, event, postSlug);
         });
 
         if ("IntersectionObserver" in window) {
@@ -679,9 +709,11 @@ const relatedPosts = (() => {
 
   upgradeInlineNewsletter();
   initNewsletterBox();
+  initEventInsert();
   document.addEventListener("astro:page-load", () => {
     upgradeInlineNewsletter();
     initNewsletterBox();
+    initEventInsert();
   });
 
   document.addEventListener("click", e => {

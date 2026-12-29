@@ -1,0 +1,42 @@
+---
+import type { Lang } from "@/utils/i18n";
+
+type Props = {
+  lang: Lang;
+  /** Insert the event box right here, for posts without a newsletter box. */
+  insert?: boolean;
+};
+
+const { lang, insert = false } = Astro.props;
+---
+
+{/* Cloned into the post end by client JS while an event is open. */}
+{
+  lang === "zh" && (
+    <template data-event-box-template data-event-insert={insert}>
+      <section
+        class="post-end-newsletter mt-10 border border-border p-6 sm:p-8"
+        data-pagefind-ignore
+        data-event-box
+        aria-labelledby="event-box-title"
+      >
+        <h2
+          id="event-box-title"
+          class="font-display text-xl font-bold text-foreground"
+        >
+          近期活動
+        </h2>
+        <p
+          class="mt-3 text-sm leading-relaxed text-foreground/75 sm:text-base"
+          data-event-text
+        />
+        <a
+          class="newsletter-link mt-4"
+          data-event-link
+          target="_blank"
+          rel="noopener noreferrer"
+        />
+      </section>
+    </template>
+  )
+}
