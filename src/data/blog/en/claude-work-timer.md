@@ -3,6 +3,7 @@ author: Dustin Yuchen Teng
 pubDatetime: 2026-02-27T02:00:00Z
 title: "claude-work-timer: Auto-Track Your Claude Code Working Hours"
 slug: en/claude-work-timer
+seoTitle: 'Claude Code Time Tracking: Free Plugin to Log Billable Hours'
 featured: false
 draft: false
 tags:
