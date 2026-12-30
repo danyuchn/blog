@@ -6,10 +6,10 @@
 :root,
 html[data-theme="light"] {
   --background: #ffffff;
-  --foreground: #111111;
+  --foreground: #151312;
   --accent: #c8371e;
-  --muted: #f2f2f0;
-  --border: #d8d6d2;
+  --muted: #f6f5f2;
+  --border: #ddd9d3;
   --accent-surface: color-mix(in srgb, #c8371e 8%, #ffffff);
 }
 
