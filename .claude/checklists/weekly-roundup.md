@@ -51,6 +51,7 @@
 
 ## 7. 收尾
 
+- [ ] **週五寫完草稿（或決定本週不開新文）後啟動電子報預組稿**：背景執行 `~/.claude/automation/newsletter-predraft.sh`。電子報要讀本週新文，所以排在寫稿之後；沒跑的話隔天晨報補跑。
 - [ ] 向使用者回報：本週篇數、micro-notes 增刪、build 頁數、驗證證據（check:content 與 build 輸出）。
 - [ ] **停在這裡等指令**：使用者明說「commit」/「commit & push」才動 git。commit 逐檔 `git add <path>`，禁 `git add -A`。
 - [ ] commit 後更新 memory（MEMORY.md 的週報里程碑一行）。
