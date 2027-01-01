@@ -1,6 +1,6 @@
 ---
 author: Dustin Yuchen Teng
-pubDatetime: 2026-12-31T04:00:00Z
+pubDatetime: 2027-01-01T01:29:00Z
 title: AI Can't Grade Like You or Handle Class Admin Because You Have the Order Backward
 slug: en/give-ai-student-context-before-grading
 featured: false
@@ -18,7 +18,7 @@ Yet when you try to use it to lighten your daily workload, you still hit a wall.
 
 The problem isn't that AI isn't smart enough, or that you don't know how to prompt. The real reason is simple: most people have the order backward.
 
-I'm Dustin. I live in Bangkok, where I teach test prep and help non-technical people use AI. Not long ago, I did a one-on-one AI consulting session with a public school teacher. Honestly, "helping fellow teachers solve AI problems is my favorite thing to do," and after talking with him, I was even more convinced that a lot of teachers are stuck in the same blind spot.
+Not long ago, I did a one-on-one AI consulting session with a public school teacher. Honestly, "helping fellow teachers solve AI problems is my favorite thing to do," and after talking with him, I was even more convinced that a lot of teachers are stuck in the same blind spot.
 
 His school is actually pretty open-minded. They pay for shared accounts and encourage teachers to use AI. He was already using ChatGPT to write quiz questions and NotebookLM to organize his materials.
 

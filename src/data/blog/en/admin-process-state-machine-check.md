@@ -1,6 +1,6 @@
 ---
 author: Dustin Yuchen Teng
-pubDatetime: 2026-12-31T04:00:00Z
+pubDatetime: 2027-01-01T01:29:00Z
 title: Stop Asking AI to Review Your Checklists. Admin Workflows Break on Order.
 slug: en/admin-process-state-machine-check
 featured: false
@@ -15,9 +15,7 @@ A lot of people plan an admin workflow by pasting their steps into AI and asking
 
 A checklist only tells you whether you left out a step. It won't show you what blows up when events happen out of order.
 
-I'm Dustin. I live in Bangkok, run a one-person business, and teach both test prep and AI. Lately, I've been planning a major overhaul of my course service specs: moving existing students into a new system while turning on new features for new ones.
-
-When I first wrote down the tasks, my mind was completely on the new features and price changes. I didn't plan how existing students would migrate into the new system or how their permissions would be enabled at all. On top of that, a big part of this migration relies on manual outreach and manual setup, so it's way too easy to mix things up.
+Lately, I've been planning a major overhaul of my course service specs: moving existing students into a new system while turning on new features for new ones. When I first wrote down the tasks, my mind was completely on the new features and price changes. I didn't plan how existing students would migrate into the new system or how their permissions would be enabled at all. On top of that, a big part of this migration relies on manual outreach and manual setup, so it's way too easy to mix things up.
 
 ## Why a Checklist Review Won't Save You
 
@@ -28,6 +26,12 @@ Real-world admin work never behaves like that. Students pause their classes mid-
 Staring at that pile of messy manual steps, a thought suddenly hit me: "Somehow it just hit me, isn't this a state machine?!"
 
 Don't let the jargon scare you. In plain English, a state machine just describes what state something is in right now, and what state it moves into when a specific event happens. You don't need to know how to code at all. As long as you describe your admin workflow in terms of states and events, you can ask AI to hunt for bugs the same way it checks program logic.
+
+Think of a vending machine. At any moment it sits in exactly one state: waiting for coins, coins inserted, dispensing, or giving change. It only moves to the next one when an event happens, such as a coin going in, an item being picked, a delivery finishing, or a refund request.
+
+[![Vending machine state diagram: inserting a coin moves it from waiting for coins to coins inserted, picking an item starts dispensing, delivery leads to giving change, and returned change brings it back to waiting; a refund goes from coins inserted straight to giving change](/blog/assets/posts/admin-process-state-machine-check/1-vending-machine-en.jpg)](/blog/assets/posts/admin-process-state-machine-check/1-vending-machine-en.jpg)
+
+Admin workflows work the same way. No item comes out before a coin goes in, just as a student shouldn't get access to the new system before agreeing to it.
 
 ## Three Rounds of Grilling and a Full Path Check: 11 Bugs in 12 Checks
 
@@ -46,12 +50,6 @@ None of these bugs were things you could catch just by looking at a checklist:
 - A document was updated, yet the system still showed the old version.
 
 Every one of these is a blind spot where separate events collide and the order goes wrong. Working from those counterexamples, I added nine rules to the workflow, ran the check again, and finally got everything to pass.
-
-## This Approach Isn't a Silver Bullet
-
-Running a state machine check on your workflow with AI works well, but there are a few limits you need to know upfront.
-
-This check only simulates one student at a time. It also only tests whether the workflow rules themselves have logic holes. It can't prove that real people actually followed the rules on the ground, and it can't prove that a message was actually delivered. Even after you patch the rules, execution still needs a human keeping watch.
 
 ## Next Time, Don't Just Ask AI to Check Your List
 
@@ -72,8 +70,6 @@ Quoted text:
 Numbers:
 - One-person business: from `source-facts.md` (the author is a teacher running a one-person business).
 - Three rounds (three straight rounds of questioning): from `source-facts.md` (had AI question the workflow for three straight rounds first).
-- One / once (one more workflow check, one student at a time): from `source-facts.md` (added one TLA+ formal verification workflow check; simulates one student at a time).
 - 12 checks, 11: from `source-facts.md` (11 out of 12 checks on the original workflow turned up counterexamples).
 - Nine (added nine rules): from `source-facts.md` (all passed after adding nine rules).
-- One (simulates one student): from `source-facts.md` (simulates one student at a time).
 -->
