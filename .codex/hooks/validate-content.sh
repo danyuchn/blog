@@ -21,7 +21,13 @@ while IFS= read -r f; do
   esac
 done <<<"$files"
 [ -n "$bases" ] || exit 0
-out="$(node scripts/validate-content.mjs 2>&1)"
+out="$(node scripts/validate-content.mjs 2>&1)"; rc=$?
+# The validator exits 1 with ERROR lines when content is wrong. Any other failure (node not
+# found, a crash) means nothing was checked: say so instead of passing silently.
+if [ "$rc" -ne 0 ] && ! printf '%s\n' "$out" | grep -q '^ERROR'; then
+  printf 'check:content did not run (exit %s), the written posts are unchecked:\n%s\n' "$rc" "$(printf '%s\n' "$out" | tail -5)" >&2
+  exit 2
+fi
 hits=""
 while IFS= read -r base; do
   [ -n "$base" ] || continue
