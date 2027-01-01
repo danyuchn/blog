@@ -13,7 +13,13 @@ esac
 root="${CLAUDE_PROJECT_DIR:-$(cd "$(dirname "$0")/../.." && pwd)}"
 cd "$root" || exit 0
 base="$(basename "$file")"
-out="$(node scripts/validate-content.mjs 2>&1)"
+out="$(node scripts/validate-content.mjs 2>&1)"; rc=$?
+# The validator exits 1 with ERROR lines when content is wrong. Any other failure (node not
+# on the hook's PATH, a crash) used to look like "no errors" and pass silently.
+if [ "$rc" -ne 0 ] && ! printf '%s\n' "$out" | grep -q '^ERROR'; then
+  printf 'check:content did not run (exit %s), %s is unchecked:\n%s\n' "$rc" "$base" "$(printf '%s\n' "$out" | tail -5)" >&2
+  exit 2
+fi
 hits="$(printf '%s\n' "$out" | grep '^ERROR' | grep -F -- "$base")"
 if [ -n "$hits" ]; then
   printf 'check:content errors for %s:\n%s\n' "$base" "$hits" >&2
