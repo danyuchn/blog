@@ -1,6 +1,7 @@
 ---
 author: Dustin Yuchen Teng
 pubDatetime: 2026-08-22T04:00:00Z
+modDatetime: 2027-01-02T01:00:00Z
 title: "Your AI Tools Are Now the Attack Vector: npm and Python Supply-Chain Backdoors, a $1000 Stolen-Key Bill, and a Scan-Before-You-Install SOP"
 slug: en/ai-tools-as-attack-vector
 featured: false
@@ -158,6 +159,8 @@ If you accept them all, your Claude Code's installed MCP servers will climb to 2
 **Installing an MCP isn't free.** The cost is your machine's attack surface. Every install adds a unit of trust debt.
 
 `/security-scan` is the lowest-cost tool for paying down that debt.
+
+I also made a video about pasting keys into AI, bypassing permissions, and running outside skills and projects unchecked (narrated in Chinese): [Three holes I hit while using AI agents](https://youtu.be/N5gCVc8vIx0).
 
 <!--
 Added non-original sentences (fidelity disclosure):

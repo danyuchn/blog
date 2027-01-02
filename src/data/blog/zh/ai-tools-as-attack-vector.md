@@ -1,6 +1,7 @@
 ---
 author: Dustin Yuchen Teng
 pubDatetime: 2026-08-22T04:00:00Z
+modDatetime: 2027-01-02T01:00:00Z
 title: '幫 AI 裝外掛前先做這 5 分鐘：一筆 1000 美元盜刷帳單教我的 AI 安全檢查法'
 slug: zh/ai-tools-as-attack-vector
 featured: false
@@ -108,6 +109,8 @@ signature: "other"
 這就是 5 分鐘安檢真正的價值——它不只是幫你擋掉危險的毒藥，也能幫你看懂哪些只是無傷大雅的小瑕疵，讓你裝得安心。
 
 下次在社群上看到別人推坑超神 AI 外掛時，別急著十秒鐘按 Enter。先把網址丟給你的 AI，讓它花 5 分鐘幫你把關。
+
+金鑰直接貼給 AI、權限全部放行、外來的 skill 與專案直接在本機開跑，這三個洞我也拍成影片了：[API 金鑰外洩讓我損失大概幾萬塊！用 AI Agent 踩過的三個洞](https://youtu.be/N5gCVc8vIx0)。
 
 ---
 
